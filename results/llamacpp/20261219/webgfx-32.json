@@ -1,0 +1,103 @@
+{
+  "device": "webgfx-32",
+  "runtime": "llamacpp",
+  "version": "20261219",
+  "gpus": {
+    "B080": {
+      "backend": "vulkan",
+      "models": {
+        "Qwen3.5-2B": {
+          "128": {
+            "ttftMs": 75.24,
+            "plTs": 1703.86,
+            "tgTs": 71.4,
+            "e2eMs": null,
+            "peakMemoryBytes": null,
+            "testedAt": "2026-12-19T03:24:31.978Z"
+          },
+          "512": {
+            "ttftMs": 170.82,
+            "plTs": 2997.57,
+            "tgTs": 72.29,
+            "e2eMs": null,
+            "peakMemoryBytes": null,
+            "testedAt": "2026-12-19T03:24:31.978Z"
+          },
+          "1024": {
+            "ttftMs": 305.92,
+            "plTs": 3348.56,
+            "tgTs": 72.44,
+            "e2eMs": null,
+            "peakMemoryBytes": null,
+            "testedAt": "2026-12-19T03:24:31.978Z"
+          }
+        },
+        "Qwen3.5-4B": {
+          "128": {
+            "ttftMs": 173.32,
+            "plTs": 738.5,
+            "tgTs": 33.28,
+            "e2eMs": null,
+            "peakMemoryBytes": null,
+            "testedAt": "2026-12-19T03:24:31.978Z"
+          },
+          "512": {
+            "ttftMs": 364.08,
+            "plTs": 1406.35,
+            "tgTs": 31.46,
+            "e2eMs": null,
+            "peakMemoryBytes": null,
+            "testedAt": "2026-12-19T03:24:31.978Z"
+          },
+          "1024": {
+            "ttftMs": 670.8,
+            "plTs": 1527.56,
+            "tgTs": 30.77,
+            "e2eMs": null,
+            "peakMemoryBytes": null,
+            "testedAt": "2026-12-19T03:24:31.978Z"
+          }
+        },
+        "gemma-4-e2b-it": {
+          "128": {
+            "ttftMs": 47.84,
+            "plTs": 2687.17,
+            "tgTs": 60.74,
+            "e2eMs": null,
+            "peakMemoryBytes": null,
+            "testedAt": "2026-12-19T03:24:31.978Z"
+          },
+          "512": {
+            "ttftMs": 87.22,
+            "plTs": 5877.47,
+            "tgTs": 59.65,
+            "e2eMs": null,
+            "peakMemoryBytes": null,
+            "testedAt": "2026-12-19T03:24:31.978Z"
+          },
+          "1024": {
+            "ttftMs": 177.19,
+            "plTs": 5780.65,
+            "tgTs": 58.8,
+            "e2eMs": null,
+            "peakMemoryBytes": null,
+            "testedAt": "2026-12-19T03:24:31.978Z"
+          }
+        }
+      }
+    }
+  },
+  "runtimeVersion": "b13494",
+  "defaultVariant": {
+    "id": "default",
+    "label": "Default options",
+    "config": {
+      "backend": "vulkan",
+      "generationLength": 128,
+      "repetitions": 5,
+      "flashAttention": true,
+      "benchmarkMode": "separate-prefill-decode"
+    },
+    "updatedAt": "2026-12-19T03:24:31.978Z"
+  }
+}
