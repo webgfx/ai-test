@@ -1,0 +1,1741 @@
+{
+  "runtime": "ort",
+  "version": "20261220-225154",
+  "builtFromSource": true,
+  "workflow": "ort-webgpu-perf",
+  "recordedAt": "2026-12-20T16:45:46.994Z",
+  "builtAt": "2026-12-20T23:35:41.736234+08:00",
+  "repositories": {
+    "onnxruntime": {
+      "commit": "175530440e9a0dd52424419c09aa697a7a25e278",
+      "commitDate": "2026-12-20T20:15:07+08:00",
+      "title": "[WebGPU] Add a MatMulNBits program for two to eight rows (#34719)",
+      "url": "https://github.com/microsoft/onnxruntime/commit/175530440e9a0dd52424419c09aa697a7a25e278"
+    },
+    "onnxruntime-genai": {
+      "commit": "42486e5fbe610c77dfea12435740c44b29091437",
+      "commitDate": "2026-12-19T09:08:46Z",
+      "title": "[Qwen4] Trim DFlash2 verify rows without the commit attribute and default CUDA prefill fast paths (#3094)",
+      "url": "https://github.com/microsoft/onnxruntime-genai/commit/42486e5fbe610c77dfea12435740c44b29091437"
+    }
+  },
+  "webgpuBackends": [
+    "d3d12",
+    "vulkan"
+  ],
+  "webgpuCmakeDefines": [
+    "onnxruntime_ENABLE_DAWN_BACKEND_VULKAN=ON",
+    "onnxruntime_ENABLE_DAWN_BACKEND_D3D12=ON",
+    "DAWN_USE_AGILITY_SDK=OFF",
+    "DAWN_FORCE_SYSTEM_COMPONENT_LOAD=ON"
+  ],
+  "previousBuild": {
+    "version": "20261209-000536",
+    "repositories": {
+      "onnxruntime": {
+        "commit": "103bddc76ac70629a25e54225c6054b5ca1ceac8",
+        "commitDate": "2026-12-07T17:30:26-08:00",
+        "title": "[CUDA/CPU] Expand MatMulPacked GGUF formats, PDL/pipe decode, and small-N FP16 GEMV (#34369)",
+        "url": "https://github.com/microsoft/onnxruntime/commit/103bddc76ac70629a25e54225c6054b5ca1ceac8"
+      },
+      "onnxruntime-genai": {
+        "commit": "fb3e24e5f4188cc2cf3a42d54537f0a8c7416c71",
+        "commitDate": "2026-12-08T09:37:18-05:00",
+        "title": "Remove Azure OIDC/Blob/ACR dependencies from GitHub Actions CI (#2999)",
+        "url": "https://github.com/microsoft/onnxruntime-genai/commit/fb3e24e5f4188cc2cf3a42d54537f0a8c7416c71"
+      }
+    }
+  },
+  "pullRequests": [
+    {
+      "repository": "onnxruntime",
+      "number": 34173,
+      "title": "Build macOS NuGet binary without built-in WebGPU EP (#34173)",
+      "commit": "f149721e558285aa2d37f3f1309bb4c7b589e29a",
+      "committedAt": "2026-12-09T02:01:38Z",
+      "url": "https://github.com/microsoft/onnxruntime/pull/34173",
+      "relevance": "high",
+      "reason": "Touches WebGPU or LLM performance-sensitive code"
+    },
+    {
+      "repository": "onnxruntime",
+      "number": 34220,
+      "title": "[WebGPU] Fix shader key collisions (#34220)",
+      "commit": "f41b0ea54ecb3fff908b2c06614f4c0cbcfe93c9",
+      "committedAt": "2026-12-10T18:39:18-08:00",
+      "url": "https://github.com/microsoft/onnxruntime/pull/34220",
+      "relevance": "high",
+      "reason": "Touches WebGPU or LLM performance-sensitive code"
+    },
+    {
+      "repository": "onnxruntime",
+      "number": 34222,
+      "title": "onnxruntime-web - Add WebNN browser CI coverage (#34222)",
+      "commit": "af1226f88917c4f4f6096a7e6f1ae3f7595207ba",
+      "committedAt": "2026-12-14T23:45:53Z",
+      "url": "https://github.com/microsoft/onnxruntime/pull/34222",
+      "relevance": "high",
+      "reason": "Touches WebGPU or LLM performance-sensitive code"
+    },
+    {
+      "repository": "onnxruntime",
+      "number": 34244,
+      "title": "[CUDA] Add Hopper SM90a WGMMA for GGUF MoEPacked and MatMulPacked (#34244)",
+      "commit": "ed8b7214cd669c410b3377c9bca7222eb07399e7",
+      "committedAt": "2026-12-17T16:45:58-08:00",
+      "url": "https://github.com/microsoft/onnxruntime/pull/34244",
+      "relevance": "high",
+      "reason": "Touches WebGPU or LLM performance-sensitive code"
+    },
+    {
+      "repository": "onnxruntime",
+      "number": 34366,
+      "title": "Add SparseAttention helper overflow tests and update CPU Python fixture (#34366)",
+      "commit": "166eb3c6e55350e74dd6a95fd12367308aa140c3",
+      "committedAt": "2026-12-14T15:43:48-08:00",
+      "url": "https://github.com/microsoft/onnxruntime/pull/34366",
+      "relevance": "high",
+      "reason": "Touches WebGPU or LLM performance-sensitive code"
+    },
+    {
+      "repository": "onnxruntime",
+      "number": 34367,
+      "title": "Validate SparseAttention inputs and return status on runtime checks (#34367)",
+      "commit": "90737426c8e0d22e1217fc4c188c12e9b6137f1b",
+      "committedAt": "2026-12-10T15:38:13-08:00",
+      "url": "https://github.com/microsoft/onnxruntime/pull/34367",
+      "relevance": "high",
+      "reason": "Touches WebGPU or LLM performance-sensitive code"
+    },
+    {
+      "repository": "onnxruntime",
+      "number": 34368,
+      "title": "Fix WebGPU plugin EP to create and destroy OrtStatus instances using the ORT public API. (#34368)",
+      "commit": "ebfd25926a975d470d9ca41dd5e6dbd87c5b309e",
+      "committedAt": "2026-12-09T16:04:38-08:00",
+      "url": "https://github.com/microsoft/onnxruntime/pull/34368",
+      "relevance": "high",
+      "reason": "Touches WebGPU or LLM performance-sensitive code"
+    },
+    {
+      "repository": "onnxruntime",
+      "number": 34371,
+      "title": "[CUDA/CPU] Add Inkling-2-Mini operators, relative-bias PagedAttention, and SM12.x MoE/Conv optimizations (#34371)",
+      "commit": "e332cb36781f2fe5b66c89234f9acd6be979da02",
+      "committedAt": "2026-12-10T09:33:56-08:00",
+      "url": "https://github.com/microsoft/onnxruntime/pull/34371",
+      "relevance": "high",
+      "reason": "Touches WebGPU or LLM performance-sensitive code"
+    },
+    {
+      "repository": "onnxruntime",
+      "number": 34372,
+      "title": "[CUDA] Optimize HyperConnection, GatedDeltaNet, MatMulNBits W8A8 prefill, DSA, and MoE for Qwen4-35B-A3B (#34372)",
+      "commit": "382d9d1fab44ea808362c1750b02734f3acbc834",
+      "committedAt": "2026-12-11T11:51:14-08:00",
+      "url": "https://github.com/microsoft/onnxruntime/pull/34372",
+      "relevance": "high",
+      "reason": "Touches WebGPU or LLM performance-sensitive code"
+    },
+    {
+      "repository": "onnxruntime",
+      "number": 34373,
+      "title": "[CUDA/CPU] Add EXL3 trellis packed quantization support to GatherPacked, MatMulPacked, and MoEPacked (#34373)",
+      "commit": "7b3ff03ba663a66a4ad58c112ff36c13bda34b9d",
+      "committedAt": "2026-12-11T11:51:14-08:00",
+      "url": "https://github.com/microsoft/onnxruntime/pull/34373",
+      "relevance": "high",
+      "reason": "Touches WebGPU or LLM performance-sensitive code"
+    },
+    {
+      "repository": "onnxruntime",
+      "number": 34374,
+      "title": "[CUDA/CPU] Add Bonsai PTQ1_0 ternary quantization, FastWalshHadamard, and deferred MTP state updates (#34374)",
+      "commit": "736bdf68eec5487e7a14709d35c71fe4e1de5c2f",
+      "committedAt": "2026-12-11T11:51:15-08:00",
+      "url": "https://github.com/microsoft/onnxruntime/pull/34374",
+      "relevance": "high",
+      "reason": "Touches WebGPU or LLM performance-sensitive code"
+    },
+    {
+      "repository": "onnxruntime",
+      "number": 34375,
+      "title": "[CUDA/CPU] Add INT8-table CPTC packed quantization, IMMA decode GEMV, and grouped MLP activation fusion (#34375)",
+      "commit": "30c43c0bb6f4f1d62f0a2c1ff33e99eeab58d94a",
+      "committedAt": "2026-12-11T11:51:15-08:00",
+      "url": "https://github.com/microsoft/onnxruntime/pull/34375",
+      "relevance": "high",
+      "reason": "Touches WebGPU or LLM performance-sensitive code"
+    },
+    {
+      "repository": "onnxruntime",
+      "number": 34376,
+      "title": "[CUDA/CPU] Add UBTree irregular-tree speculative verification (tree_parent_ids) and kv_append_only prefill (#34376)",
+      "commit": "f10bb94f27576067e79483470d63ffd8eaabc1df",
+      "committedAt": "2026-12-11T11:51:15-08:00",
+      "url": "https://github.com/microsoft/onnxruntime/pull/34376",
+      "relevance": "high",
+      "reason": "Touches WebGPU or LLM performance-sensitive code"
+    },
+    {
+      "repository": "onnxruntime",
+      "number": 34390,
+      "title": "[CUDA] Add QSA host-mapped KV streaming with CLOCK cache, SparseIndexer optimizations, and single-seq Flash split-KV (#34390)",
+      "commit": "f26ad015a809d35cdc04cd8b5ca8ebef23b7cb14",
+      "committedAt": "2026-12-10T09:33:53-08:00",
+      "url": "https://github.com/microsoft/onnxruntime/pull/34390",
+      "relevance": "high",
+      "reason": "Touches WebGPU or LLM performance-sensitive code"
+    },
+    {
+      "repository": "onnxruntime",
+      "number": 34392,
+      "title": "[CUDA/CPU] Upgrade QMoE offload (elastic VMM, multi-GPU peer decode, sigmoid/SiTU) and GPU kernels (#34392)",
+      "commit": "e69e9602e5004cab3350ed4aadeb12569ceca15c",
+      "committedAt": "2026-12-10T09:33:54-08:00",
+      "url": "https://github.com/microsoft/onnxruntime/pull/34392",
+      "relevance": "high",
+      "reason": "Touches WebGPU or LLM performance-sensitive code"
+    },
+    {
+      "repository": "onnxruntime",
+      "number": 34394,
+      "title": "[CUDA] Add decode_active_rows infrastructure, small-M/N MatMul, BF16 INT4/INT8 short GEMM, and reduction/SpeculativeFold optimizations (#34394)",
+      "commit": "ad14a6cade09830d285addf94ce6a71c4ae30e57",
+      "committedAt": "2026-12-10T09:33:52-08:00",
+      "url": "https://github.com/microsoft/onnxruntime/pull/34394",
+      "relevance": "high",
+      "reason": "Touches WebGPU or LLM performance-sensitive code"
+    },
+    {
+      "repository": "onnxruntime",
+      "number": 34395,
+      "title": "[CUDA] Add GatedDeltaNetMixer op and optimize GatedDeltaNet, HyperConnectionLowRankMix, and RouterGateUpProj (#34395)",
+      "commit": "4880ab22faabd614e1205651433e0c6aed0c03ad",
+      "committedAt": "2026-12-10T09:33:53-08:00",
+      "url": "https://github.com/microsoft/onnxruntime/pull/34395",
+      "relevance": "high",
+      "reason": "Touches WebGPU or LLM performance-sensitive code"
+    },
+    {
+      "repository": "onnxruntime",
+      "number": 34396,
+      "title": "[CUDA] Upgrade MoEPacked offload (elastic VMM, 2-8 GPU peer co-execution, fused routing/SiTU) and L2-aware kernels (#34396)",
+      "commit": "d38bbcb3be38ddd73e95e3de03ef464a3d81913b",
+      "committedAt": "2026-12-10T09:33:55-08:00",
+      "url": "https://github.com/microsoft/onnxruntime/pull/34396",
+      "relevance": "high",
+      "reason": "Touches WebGPU or LLM performance-sensitive code"
+    },
+    {
+      "repository": "onnxruntime",
+      "number": 34400,
+      "title": "[WebGPU] Support 2-bit weights in MatMulNBits WideTile (#34400)",
+      "commit": "1e03ca1aa0b8fafe0e361ea71721da88d3988218",
+      "committedAt": "2026-12-10T08:58:51Z",
+      "url": "https://github.com/microsoft/onnxruntime/pull/34400",
+      "relevance": "high",
+      "reason": "Touches WebGPU or LLM performance-sensitive code"
+    },
+    {
+      "repository": "onnxruntime",
+      "number": 34401,
+      "title": "[webgpu] Add block loop utility to WebGPU WGSL templates (#34401)",
+      "commit": "58e594b611beec158084bd1f2b111d79388afb3c",
+      "committedAt": "2026-12-15T16:40:29+08:00",
+      "url": "https://github.com/microsoft/onnxruntime/pull/34401",
+      "relevance": "high",
+      "reason": "Touches WebGPU or LLM performance-sensitive code"
+    },
+    {
+      "repository": "onnxruntime",
+      "number": 34403,
+      "title": "webgpu: Upgrade Dawn and adopt retail Agility SDK 1.621.0 (#34403)",
+      "commit": "b3eeba6a1eed43bbf117fb410cab7d0c0f530334",
+      "committedAt": "2026-12-10T17:58:57+08:00",
+      "url": "https://github.com/microsoft/onnxruntime/pull/34403",
+      "relevance": "high",
+      "reason": "Touches WebGPU or LLM performance-sensitive code"
+    },
+    {
+      "repository": "onnxruntime",
+      "number": 34406,
+      "title": "[WebGPU] Accelerate dense and paged FlashAttention prefill (#34406)",
+      "commit": "36972becf6d279b299f53f025971451232277955",
+      "committedAt": "2026-12-12T09:11:31+08:00",
+      "url": "https://github.com/microsoft/onnxruntime/pull/34406",
+      "relevance": "high",
+      "reason": "Touches WebGPU or LLM performance-sensitive code"
+    },
+    {
+      "repository": "onnxruntime",
+      "number": 34424,
+      "title": "Fix CPU QMoE SwiGLU fusion validation (#34424)",
+      "commit": "38f5563c7360c6845eaa0a7dc805393f6cbca163",
+      "committedAt": "2026-12-15T18:16:14+01:00",
+      "url": "https://github.com/microsoft/onnxruntime/pull/34424",
+      "relevance": "high",
+      "reason": "Touches WebGPU or LLM performance-sensitive code"
+    },
+    {
+      "repository": "onnxruntime",
+      "number": 34425,
+      "title": "[WebGPU] Fix Split with many outputs and Softmax on segmented buffers (#34425)",
+      "commit": "f90fb182021f8819c50901928fa350acea72e440",
+      "committedAt": "2026-12-10T16:38:26+08:00",
+      "url": "https://github.com/microsoft/onnxruntime/pull/34425",
+      "relevance": "high",
+      "reason": "Touches WebGPU or LLM performance-sensitive code"
+    },
+    {
+      "repository": "onnxruntime",
+      "number": 34436,
+      "title": "webgpu: Fuse decomposed HardSwish activation patterns (#34436)",
+      "commit": "f7ebc1fa7a9b22b195c11893a0ab523d6c6eeaff",
+      "committedAt": "2026-12-17T06:48:55Z",
+      "url": "https://github.com/microsoft/onnxruntime/pull/34436",
+      "relevance": "high",
+      "reason": "Touches WebGPU or LLM performance-sensitive code"
+    },
+    {
+      "repository": "onnxruntime",
+      "number": 34437,
+      "title": "webgpu: Keep eligible bilinear Resize operations in NHWC (#34437)",
+      "commit": "9968ce5435066eb4e5e525b9ada07fed65ec4d94",
+      "committedAt": "2026-12-18T10:11:58+08:00",
+      "url": "https://github.com/microsoft/onnxruntime/pull/34437",
+      "relevance": "high",
+      "reason": "Touches WebGPU or LLM performance-sensitive code"
+    },
+    {
+      "repository": "onnxruntime",
+      "number": 34442,
+      "title": "webgpu: Parallelize NHWC global average pooling (#34442)",
+      "commit": "121ef272d039a29842cdefbddb5d95f519dbcb47",
+      "committedAt": "2026-12-17T11:05:55+08:00",
+      "url": "https://github.com/microsoft/onnxruntime/pull/34442",
+      "relevance": "high",
+      "reason": "Touches WebGPU or LLM performance-sensitive code"
+    },
+    {
+      "repository": "onnxruntime",
+      "number": 34450,
+      "title": "[WebGPU] Add per-channel DP4A MatMulNBits path (#34450)",
+      "commit": "9cc24aa1cbd9a7144ee81d8296596dbe9cd1057d",
+      "committedAt": "2026-12-18T10:41:47Z",
+      "url": "https://github.com/microsoft/onnxruntime/pull/34450",
+      "relevance": "high",
+      "reason": "Touches WebGPU or LLM performance-sensitive code"
+    },
+    {
+      "repository": "onnxruntime",
+      "number": 34451,
+      "title": "[WebGPU] Add a shared-memory staged mode to the Intel SubgroupMatrixConv (#34451)",
+      "commit": "26d9756dbd6ada31fa1e7eceb32d8788eccc1087",
+      "committedAt": "2026-12-19T15:25:36Z",
+      "url": "https://github.com/microsoft/onnxruntime/pull/34451",
+      "relevance": "high",
+      "reason": "Touches WebGPU or LLM performance-sensitive code"
+    },
+    {
+      "repository": "onnxruntime",
+      "number": 34464,
+      "title": "[MLAS] Add single-pass BlkLen=32 fast path to QuantizeARow_CompInt8 (AVX2/AVX-512) (#34464)",
+      "commit": "12829163d6cf9c493fa1f50c79d0931c87805bac",
+      "committedAt": "2026-12-12T04:16:39Z",
+      "url": "https://github.com/microsoft/onnxruntime/pull/34464",
+      "relevance": "high",
+      "reason": "Touches WebGPU or LLM performance-sensitive code"
+    },
+    {
+      "repository": "onnxruntime",
+      "number": 34467,
+      "title": "Remove prebuilt DXC download from Windows WebGPU packaging (#34467)",
+      "commit": "588ac885b5b67557f41b44862a6f74fb2f1cec86",
+      "committedAt": "2026-12-10T15:01:13-08:00",
+      "url": "https://github.com/microsoft/onnxruntime/pull/34467",
+      "relevance": "high",
+      "reason": "Touches WebGPU or LLM performance-sensitive code"
+    },
+    {
+      "repository": "onnxruntime",
+      "number": 34483,
+      "title": "Add WebGPU plugin EP packaging tasks and reference workflows (#34483)",
+      "commit": "16402fe527b8e8e751f6ecb4c4df252baa5f3951",
+      "committedAt": "2026-12-15T08:51:12-08:00",
+      "url": "https://github.com/microsoft/onnxruntime/pull/34483",
+      "relevance": "high",
+      "reason": "Touches WebGPU or LLM performance-sensitive code"
+    },
+    {
+      "repository": "onnxruntime",
+      "number": 34488,
+      "title": "[WebGPU] Load external weights directly into UMA buffers (#34488)",
+      "commit": "420efd0b268a70df7d7635d0133ad0477b2cee50",
+      "committedAt": "2026-12-15T14:06:40+08:00",
+      "url": "https://github.com/microsoft/onnxruntime/pull/34488",
+      "relevance": "high",
+      "reason": "Touches WebGPU or LLM performance-sensitive code"
+    },
+    {
+      "repository": "onnxruntime",
+      "number": 34489,
+      "title": "[WebGPU] Fix paged prefill accuracy on long prompts (#34489)",
+      "commit": "b2b83db18f720a3f482bf43474b8d7c56ef99a10",
+      "committedAt": "2026-12-18T14:39:05+08:00",
+      "url": "https://github.com/microsoft/onnxruntime/pull/34489",
+      "relevance": "high",
+      "reason": "Touches WebGPU or LLM performance-sensitive code"
+    },
+    {
+      "repository": "onnxruntime",
+      "number": 34495,
+      "title": "[CUDA] Fix FlashAttention split-KV sinks, head_size=160/224 pitch, and mixed KV quant scales (#34495)",
+      "commit": "3f3eff302e918b720924b9a6f215c4b3b5c693d0",
+      "committedAt": "2026-12-16T13:59:52-08:00",
+      "url": "https://github.com/microsoft/onnxruntime/pull/34495",
+      "relevance": "high",
+      "reason": "Touches WebGPU or LLM performance-sensitive code"
+    },
+    {
+      "repository": "onnxruntime",
+      "number": 34501,
+      "title": "[WebGPU] Speed up paged decode attention on Apple GPUs (#34501)",
+      "commit": "e13df70bb3d5defe63129bb49ab3c008a1f23ce3",
+      "committedAt": "2026-12-16T16:05:42+08:00",
+      "url": "https://github.com/microsoft/onnxruntime/pull/34501",
+      "relevance": "high",
+      "reason": "Touches WebGPU or LLM performance-sensitive code"
+    },
+    {
+      "repository": "onnxruntime",
+      "number": 34502,
+      "title": "[CPU] Fuse 16-bit QuantizeLinear -> DequantizeLinear into QuantizeDequantizeLinear (#34502)",
+      "commit": "b7a140adc97c33b030f8500c285f495d6e632800",
+      "committedAt": "2026-12-16T19:27:03-08:00",
+      "url": "https://github.com/microsoft/onnxruntime/pull/34502",
+      "relevance": "high",
+      "reason": "Touches WebGPU or LLM performance-sensitive code"
+    },
+    {
+      "repository": "onnxruntime",
+      "number": 34503,
+      "title": "[CUDA] Address review follow-ups for the Qwen4, EXL3, Bonsai, CPTC, UBTree, and QSA KV streaming PRs (#34503)",
+      "commit": "cbff48fb0a4ce9e50789b98c3dc59fc5da503c44",
+      "committedAt": "2026-12-14T14:19:11-08:00",
+      "url": "https://github.com/microsoft/onnxruntime/pull/34503",
+      "relevance": "high",
+      "reason": "Touches WebGPU or LLM performance-sensitive code"
+    },
+    {
+      "repository": "onnxruntime",
+      "number": 34504,
+      "title": "Move nightly checks from ADO back to GitHub Actions (#34504)",
+      "commit": "2d252fcfb0692d73b8ada8fedfb9a503b31b1f87",
+      "committedAt": "2026-12-17T03:27:22Z",
+      "url": "https://github.com/microsoft/onnxruntime/pull/34504",
+      "relevance": "high",
+      "reason": "Touches WebGPU or LLM performance-sensitive code"
+    },
+    {
+      "repository": "onnxruntime",
+      "number": 34505,
+      "title": "Test grouped-head SparseAttention and KV cache updates (#34505)",
+      "commit": "0105ea70a63036f0ddea079a573d354a3748bb56",
+      "committedAt": "2026-12-11T11:04:54+01:00",
+      "url": "https://github.com/microsoft/onnxruntime/pull/34505",
+      "relevance": "high",
+      "reason": "Touches WebGPU or LLM performance-sensitive code"
+    },
+    {
+      "repository": "onnxruntime",
+      "number": 34517,
+      "title": "[WebGPU] Honor query normalization and explicit sinks in shared-KV GQA (#34517)",
+      "commit": "49a87a9d0e5dbdf67f0bc802bab96d3df758f6e3",
+      "committedAt": "2026-12-11T10:59:48+01:00",
+      "url": "https://github.com/microsoft/onnxruntime/pull/34517",
+      "relevance": "high",
+      "reason": "Touches WebGPU or LLM performance-sensitive code"
+    },
+    {
+      "repository": "onnxruntime",
+      "number": 34518,
+      "title": "[WebGPU] Fix GQA score scaling, softcap ordering, and segmented buffer access (#34518)",
+      "commit": "322ca42a103609bc3ba248df87e726dde5b6dd67",
+      "committedAt": "2026-12-18T23:48:04+08:00",
+      "url": "https://github.com/microsoft/onnxruntime/pull/34518",
+      "relevance": "high",
+      "reason": "Touches WebGPU or LLM performance-sensitive code"
+    },
+    {
+      "repository": "onnxruntime",
+      "number": 34519,
+      "title": "[WebGPU] Specialize single-token GQA decode and coalesce quantized prefill loads (#34519)",
+      "commit": "e19d1decedce08062d95bab0814a8a63d256542e",
+      "committedAt": "2026-12-19T23:22:41+08:00",
+      "url": "https://github.com/microsoft/onnxruntime/pull/34519",
+      "relevance": "high",
+      "reason": "Touches WebGPU or LLM performance-sensitive code"
+    },
+    {
+      "repository": "onnxruntime",
+      "number": 34521,
+      "title": "webgpu: Accumulate 8x8x8 MatMulNBits in FP32 (#34521)",
+      "commit": "938fb0dc8ba9da5ff52095ce08e5179dbbb394d0",
+      "committedAt": "2026-12-16T09:51:15Z",
+      "url": "https://github.com/microsoft/onnxruntime/pull/34521",
+      "relevance": "high",
+      "reason": "Touches WebGPU or LLM performance-sensitive code"
+    },
+    {
+      "repository": "onnxruntime",
+      "number": 34524,
+      "title": "[WebGPU] Two-stage parallel reduction for InstanceNorm and ReduceShared (#34524)",
+      "commit": "c3dabb94a3c291ff6d599150935c60b153059b87",
+      "committedAt": "2026-12-16T09:58:35+08:00",
+      "url": "https://github.com/microsoft/onnxruntime/pull/34524",
+      "relevance": "high",
+      "reason": "Touches WebGPU or LLM performance-sensitive code"
+    },
+    {
+      "repository": "onnxruntime",
+      "number": 34525,
+      "title": "[WebGPU] FlashAttention zero-copy BNSH KV and NVIDIA dense prefill optimization (#34525)",
+      "commit": "b59a06ca025ccb48d46c3f7b6b622b71c5d0f3b2",
+      "committedAt": "2026-12-18T14:39:56+08:00",
+      "url": "https://github.com/microsoft/onnxruntime/pull/34525",
+      "relevance": "high",
+      "reason": "Touches WebGPU or LLM performance-sensitive code"
+    },
+    {
+      "repository": "onnxruntime",
+      "number": 34526,
+      "title": "[WebGPU] Extend MultiHeadAttentionFusion to 4D BNSH and B=1 SBNH SDPA (#34526)",
+      "commit": "4e4d8b7748cb25c6d727319da02e287c6444952d",
+      "committedAt": "2026-12-18T12:22:46+08:00",
+      "url": "https://github.com/microsoft/onnxruntime/pull/34526",
+      "relevance": "high",
+      "reason": "Touches WebGPU or LLM performance-sensitive code"
+    },
+    {
+      "repository": "onnxruntime",
+      "number": 34546,
+      "title": "[WebGPU] Return Status from BufferManager::Download instead of aborting on readback failure (#34546)",
+      "commit": "f7dc7e6c9ae7b2b6cf09ca933ef2a664eec94695",
+      "committedAt": "2026-12-11T21:57:58-08:00",
+      "url": "https://github.com/microsoft/onnxruntime/pull/34546",
+      "relevance": "high",
+      "reason": "Touches WebGPU or LLM performance-sensitive code"
+    },
+    {
+      "repository": "onnxruntime",
+      "number": 34563,
+      "title": "fix: make k_quant fit the integer zero point it stores (#34563)",
+      "commit": "b416cef17b4ee8f43ecc933c69fbd001a74a6ac1",
+      "committedAt": "2026-12-13T09:39:01Z",
+      "url": "https://github.com/microsoft/onnxruntime/pull/34563",
+      "relevance": "high",
+      "reason": "Touches WebGPU or LLM performance-sensitive code"
+    },
+    {
+      "repository": "onnxruntime",
+      "number": 34564,
+      "title": "[CUDA] Optimize DynamicSparseAttention INT8 decode/hot-cache copy and HyperConnection HC8 decode (#34564)",
+      "commit": "cb88c1a811639d20ad8c353a253c7a1cc8438aae",
+      "committedAt": "2026-12-15T17:59:08-08:00",
+      "url": "https://github.com/microsoft/onnxruntime/pull/34564",
+      "relevance": "high",
+      "reason": "Touches WebGPU or LLM performance-sensitive code"
+    },
+    {
+      "repository": "onnxruntime",
+      "number": 34570,
+      "title": "[CUDA] Optimize Qwen4 prefill (GDN Reg16, DSA 8-query union, HC8 TC, QSA indexer TC, W8A8 opt-in) and active-row decode (#34570)",
+      "commit": "68dee05ac745e29a490199a7816d8b1e00846685",
+      "committedAt": "2026-12-17T16:41:56-08:00",
+      "url": "https://github.com/microsoft/onnxruntime/pull/34570",
+      "relevance": "high",
+      "reason": "Touches WebGPU or LLM performance-sensitive code"
+    },
+    {
+      "repository": "onnxruntime",
+      "number": 34573,
+      "title": "webgpu: Fix FlashAttention prefill masking and split reduction (#34573)",
+      "commit": "5d8d39716c55a49f3e1c9842427acb4fc76bfacb",
+      "committedAt": "2026-12-14T16:57:32+08:00",
+      "url": "https://github.com/microsoft/onnxruntime/pull/34573",
+      "relevance": "high",
+      "reason": "Touches WebGPU or LLM performance-sensitive code"
+    },
+    {
+      "repository": "onnxruntime",
+      "number": 34574,
+      "title": "[WebGPU] Enable plugin EP GPU profiling (#34574)",
+      "commit": "0c353eada4f3588b2fb866d88020295c6b7e3798",
+      "committedAt": "2026-12-18T09:59:22Z",
+      "url": "https://github.com/microsoft/onnxruntime/pull/34574",
+      "relevance": "high",
+      "reason": "Touches WebGPU or LLM performance-sensitive code"
+    },
+    {
+      "repository": "onnxruntime",
+      "number": 34577,
+      "title": "[web] Combine JSPI and Asyncify in ort.webgpu with automatic fallback (#34577)",
+      "commit": "08fd72f39c0187f6dacfb9d54212164d55785110",
+      "committedAt": "2026-12-18T08:19:14Z",
+      "url": "https://github.com/microsoft/onnxruntime/pull/34577",
+      "relevance": "high",
+      "reason": "Touches WebGPU or LLM performance-sensitive code"
+    },
+    {
+      "repository": "onnxruntime",
+      "number": 34580,
+      "title": "[WebGPU] Preserve small scale products in 8-bit MatMulNBits DP4A (#34580)",
+      "commit": "d06249a1c33259f5043b7ac4ba9651ce425c3cb5",
+      "committedAt": "2026-12-18T05:17:31Z",
+      "url": "https://github.com/microsoft/onnxruntime/pull/34580",
+      "relevance": "high",
+      "reason": "Touches WebGPU or LLM performance-sensitive code"
+    },
+    {
+      "repository": "onnxruntime",
+      "number": 34589,
+      "title": "[WebGPU] Speed up TopK on wide rows using workgroup memory (#34589)",
+      "commit": "23b39e8c1d7da14a0c78810d573f0bde683d626c",
+      "committedAt": "2026-12-18T11:14:20Z",
+      "url": "https://github.com/microsoft/onnxruntime/pull/34589",
+      "relevance": "high",
+      "reason": "Touches WebGPU or LLM performance-sensitive code"
+    },
+    {
+      "repository": "onnxruntime",
+      "number": 34595,
+      "title": "[CPU/MLAS] Parallelize and speed up MatMulNBits::PrePack on x86-64 (#34595)",
+      "commit": "277665542286451e7ccf50d054c4dc4cf6670725",
+      "committedAt": "2026-12-15T16:18:11-08:00",
+      "url": "https://github.com/microsoft/onnxruntime/pull/34595",
+      "relevance": "high",
+      "reason": "Touches WebGPU or LLM performance-sensitive code"
+    },
+    {
+      "repository": "onnxruntime",
+      "number": 34603,
+      "title": "[CUDA] Add SM100-family support to Windows ARM64 CUDA 13 packages (#34603)",
+      "commit": "a3d7ec7c395eba1b875007cec93903b2ef5e5ba8",
+      "committedAt": "2026-12-15T17:56:34-08:00",
+      "url": "https://github.com/microsoft/onnxruntime/pull/34603",
+      "relevance": "high",
+      "reason": "Touches WebGPU or LLM performance-sensitive code"
+    },
+    {
+      "repository": "onnxruntime",
+      "number": 34613,
+      "title": "[WebGPU] Enable chunked GatedDeltaNet prefill by default on Apple GPUs (#34613)",
+      "commit": "1566d4dc7a1e012dc4127bd740d54f91da95398e",
+      "committedAt": "2026-12-18T11:30:59+08:00",
+      "url": "https://github.com/microsoft/onnxruntime/pull/34613",
+      "relevance": "high",
+      "reason": "Touches WebGPU or LLM performance-sensitive code"
+    },
+    {
+      "repository": "onnxruntime",
+      "number": 34620,
+      "title": "Add a cuDNN query-length limit for CUDA GroupQueryAttention (#34620)",
+      "commit": "857fcebf83ea1d17aa43c8b15bc9e758377f1df2",
+      "committedAt": "2026-12-18T20:35:34-08:00",
+      "url": "https://github.com/microsoft/onnxruntime/pull/34620",
+      "relevance": "high",
+      "reason": "Touches WebGPU or LLM performance-sensitive code"
+    },
+    {
+      "repository": "onnxruntime",
+      "number": 34627,
+      "title": "[WebGPU] Move RotaryEmbeddingProgram to core provider to support --disable_contrib_ops (#34627)",
+      "commit": "0dfce4909a178f10aa1f6d3cd163f10bf814f41a",
+      "committedAt": "2026-12-18T08:04:27Z",
+      "url": "https://github.com/microsoft/onnxruntime/pull/34627",
+      "relevance": "high",
+      "reason": "Touches WebGPU or LLM performance-sensitive code"
+    },
+    {
+      "repository": "onnxruntime",
+      "number": 34638,
+      "title": "Optimize SM 12.0 CUDA kernels for Qwen4-35B-A3B across QMoE, CPTC, EXL3, and UD_Q4_K_XL (#34638)",
+      "commit": "83419657eb5fcf2f75d6c31fe63cfd111ed025d8",
+      "committedAt": "2026-12-18T16:47:42-08:00",
+      "url": "https://github.com/microsoft/onnxruntime/pull/34638",
+      "relevance": "high",
+      "reason": "Touches WebGPU or LLM performance-sensitive code"
+    },
+    {
+      "repository": "onnxruntime",
+      "number": 34653,
+      "title": "[CUDA] Optimize RouterGateUpProj (32-col half-tile) and Int8TcGemv decode dequant/occupancy (#34653)",
+      "commit": "2711418dba720d49e3e0494a585816d1041160a3",
+      "committedAt": "2026-12-17T16:43:13-08:00",
+      "url": "https://github.com/microsoft/onnxruntime/pull/34653",
+      "relevance": "high",
+      "reason": "Touches WebGPU or LLM performance-sensitive code"
+    },
+    {
+      "repository": "onnxruntime",
+      "number": 34657,
+      "title": "[CUDA] Optimize SM 12.0 prefill: deterministic W8A8 HC, MoeGemmW4A8 pipeline, and RouterGateUpProj hybrid W8A8 (#34657)",
+      "commit": "f218e3af9184c2ac494c84c221ea00ca4025736b",
+      "committedAt": "2026-12-18T16:47:43-08:00",
+      "url": "https://github.com/microsoft/onnxruntime/pull/34657",
+      "relevance": "high",
+      "reason": "Touches WebGPU or LLM performance-sensitive code"
+    },
+    {
+      "repository": "onnxruntime",
+      "number": 34672,
+      "title": "[Web] Rebind external GPU tensors under graph capture and fix IO-binding lifecycle (#34672)",
+      "commit": "71f18a1d7e9d8f1bd1a785e83f8bc5b7c2730f27",
+      "committedAt": "2026-12-20T08:19:06Z",
+      "url": "https://github.com/microsoft/onnxruntime/pull/34672",
+      "relevance": "high",
+      "reason": "Touches WebGPU or LLM performance-sensitive code"
+    },
+    {
+      "repository": "onnxruntime",
+      "number": 34681,
+      "title": "[CUDA] Enable SM 8.9 prefill/decode fast paths and add SM80 RouterGateUpProj kernels (#34681)",
+      "commit": "ab73a265349195e1cda7f88d79a86430f205188f",
+      "committedAt": "2026-12-18T16:47:43-08:00",
+      "url": "https://github.com/microsoft/onnxruntime/pull/34681",
+      "relevance": "high",
+      "reason": "Touches WebGPU or LLM performance-sensitive code"
+    },
+    {
+      "repository": "onnxruntime",
+      "number": 34687,
+      "title": "[WebGPU] Speed up chunked GatedDeltaNet prefill on Apple GPUs (#34687)",
+      "commit": "c1e201d0438b410391d68ca4a42a118f0a3e47e3",
+      "committedAt": "2026-12-20T11:32:13+08:00",
+      "url": "https://github.com/microsoft/onnxruntime/pull/34687",
+      "relevance": "high",
+      "reason": "Touches WebGPU or LLM performance-sensitive code"
+    },
+    {
+      "repository": "onnxruntime",
+      "number": 34690,
+      "title": "[WebGPU] Remove the duplicate RotaryEmbeddingProgram definition (#34690)",
+      "commit": "f0fa76651e9c6fa607bdef2dab12985e65507512",
+      "committedAt": "2026-12-18T13:35:08+01:00",
+      "url": "https://github.com/microsoft/onnxruntime/pull/34690",
+      "relevance": "high",
+      "reason": "Touches WebGPU or LLM performance-sensitive code"
+    },
+    {
+      "repository": "onnxruntime",
+      "number": 34719,
+      "title": "[WebGPU] Add a MatMulNBits program for two to eight rows (#34719)",
+      "commit": "175530440e9a0dd52424419c09aa697a7a25e278",
+      "committedAt": "2026-12-20T20:15:07+08:00",
+      "url": "https://github.com/microsoft/onnxruntime/pull/34719",
+      "relevance": "high",
+      "reason": "Touches WebGPU or LLM performance-sensitive code"
+    },
+    {
+      "repository": "onnxruntime-genai",
+      "number": 2760,
+      "title": "Exclude encoder prompt tokens from ApplyNoRepeatNgram on encoder-decoder models (#2760)",
+      "commit": "4cfa861c1c065eb2590584381d93440c1e0352c0",
+      "committedAt": "2026-12-18T20:06:31Z",
+      "url": "https://github.com/microsoft/onnxruntime-genai/pull/2760",
+      "relevance": "high",
+      "reason": "Touches WebGPU or LLM performance-sensitive code"
+    },
+    {
+      "repository": "onnxruntime-genai",
+      "number": 2816,
+      "title": "Gate self-hosted builds for fork pull requests (#2816)",
+      "commit": "63d49fc4d006221c8f4b0dfd9fa4d8fbc2be21b4",
+      "committedAt": "2026-12-14T18:57:11-08:00",
+      "url": "https://github.com/microsoft/onnxruntime-genai/pull/2816",
+      "relevance": "high",
+      "reason": "Touches WebGPU or LLM performance-sensitive code"
+    },
+    {
+      "repository": "onnxruntime-genai",
+      "number": 2941,
+      "title": "Keep Qwen per-image vision views on their source device (#2941)",
+      "commit": "00986dd55b58178ec600ffcf7c8be444e4f92750",
+      "committedAt": "2026-12-12T10:57:48-06:00",
+      "url": "https://github.com/microsoft/onnxruntime-genai/pull/2941",
+      "relevance": "high",
+      "reason": "Touches WebGPU or LLM performance-sensitive code"
+    },
+    {
+      "repository": "onnxruntime-genai",
+      "number": 2960,
+      "title": "Handle all-pad prefill sequences in Logits and PositionInputs (#2960)",
+      "commit": "271a99b22368d4b145ecc139d6d023f03a7c9542",
+      "committedAt": "2026-12-17T09:25:48-08:00",
+      "url": "https://github.com/microsoft/onnxruntime-genai/pull/2960",
+      "relevance": "high",
+      "reason": "Touches WebGPU or LLM performance-sensitive code"
+    },
+    {
+      "repository": "onnxruntime-genai",
+      "number": 2984,
+      "title": "[Qwen4] Accelerate continuous-batching decode and multi-slot ragged prefill (#2984)",
+      "commit": "803fcf6e4708c88bf09a7731ce075274951b41aa",
+      "committedAt": "2026-12-18T02:50:25Z",
+      "url": "https://github.com/microsoft/onnxruntime-genai/pull/2984",
+      "relevance": "high",
+      "reason": "Touches WebGPU or LLM performance-sensitive code"
+    },
+    {
+      "repository": "onnxruntime-genai",
+      "number": 3006,
+      "title": "[Inkling-2-Mini / Engine] Add DSpark drafter, BlockDrafter, VMM paged KV cache, and Inkling-2-Mini package builders (#3006)",
+      "commit": "a45bb564214a5335c226626ec1248c18f7773ee4",
+      "committedAt": "2026-12-14T16:02:58-08:00",
+      "url": "https://github.com/microsoft/onnxruntime-genai/pull/3006",
+      "relevance": "high",
+      "reason": "Touches WebGPU or LLM performance-sensitive code"
+    },
+    {
+      "repository": "onnxruntime-genai",
+      "number": 3007,
+      "title": "[Qwen38] Optimize Qwen3.8-Flash-Next decode/prefill, GDN mixer, multi-GPU, QSA KV streaming, and sampled DFlash2 (#3007)",
+      "commit": "e6089813aa4b33e8ad63299b469f819aa392348d",
+      "committedAt": "2026-12-14T16:02:58-08:00",
+      "url": "https://github.com/microsoft/onnxruntime-genai/pull/3007",
+      "relevance": "high",
+      "reason": "Touches WebGPU or LLM performance-sensitive code"
+    },
+    {
+      "repository": "onnxruntime-genai",
+      "number": 3008,
+      "title": "[Qwen4] Support Qwen4-35B-A3B export, dynamic DFlash2 aux width, and dynamic QSA layer KV streaming (#3008)",
+      "commit": "46e7e941cb440b6e863add4398117559bc6249b7",
+      "committedAt": "2026-12-14T16:02:59-08:00",
+      "url": "https://github.com/microsoft/onnxruntime-genai/pull/3008",
+      "relevance": "high",
+      "reason": "Touches WebGPU or LLM performance-sensitive code"
+    },
+    {
+      "repository": "onnxruntime-genai",
+      "number": 3009,
+      "title": "[Exporters] Add EXL3 packed model package builders for Qwen3.8-Flash-Next, Qwen3.8 dense, and Inkling-2-Mini (#3009)",
+      "commit": "f024be8296f886dcbf178b91a5469180577657a0",
+      "committedAt": "2026-12-17T10:08:06-08:00",
+      "url": "https://github.com/microsoft/onnxruntime-genai/pull/3009",
+      "relevance": "high",
+      "reason": "Touches WebGPU or LLM performance-sensitive code"
+    },
+    {
+      "repository": "onnxruntime-genai",
+      "number": 3010,
+      "title": "[Bonsai / Engine] Add Bonsai PTQ1_0 GGUF exporter and deferred MTP state updates (#3010)",
+      "commit": "76194aa44a53c03522beec7c8bd8ca361dcba969",
+      "committedAt": "2026-12-17T23:36:04-08:00",
+      "url": "https://github.com/microsoft/onnxruntime-genai/pull/3010",
+      "relevance": "high",
+      "reason": "Touches WebGPU or LLM performance-sensitive code"
+    },
+    {
+      "repository": "onnxruntime-genai",
+      "number": 3012,
+      "title": "[Qwen38] Add clean package export, monotonic 256K runtime profiles, and coexisting 1M YaRN graph (#3012)",
+      "commit": "055c2e9db611af6d401b1820d04b3405d8c7341c",
+      "committedAt": "2026-12-14T16:02:59-08:00",
+      "url": "https://github.com/microsoft/onnxruntime-genai/pull/3012",
+      "relevance": "high",
+      "reason": "Touches WebGPU or LLM performance-sensitive code"
+    },
+    {
+      "repository": "onnxruntime-genai",
+      "number": 3015,
+      "title": "[Qwen4] Add prefill.max_chunk runtime profile overlay and fix causal DFlash2 aux tap (#3015)",
+      "commit": "339221a4a171fdce21132b4518daa84f8b675a05",
+      "committedAt": "2026-12-14T16:03:00-08:00",
+      "url": "https://github.com/microsoft/onnxruntime-genai/pull/3015",
+      "relevance": "high",
+      "reason": "Touches WebGPU or LLM performance-sensitive code"
+    },
+    {
+      "repository": "onnxruntime-genai",
+      "number": 3017,
+      "title": "[Qwen4] Rename qwen38 Flash-Next / Qwen4-35B runtime, builders, and configs to qwen4 (#3017)",
+      "commit": "7bc8d16573cf1d118f441bc52fefea4ea294e91a",
+      "committedAt": "2026-12-14T16:03:00-08:00",
+      "url": "https://github.com/microsoft/onnxruntime-genai/pull/3017",
+      "relevance": "high",
+      "reason": "Touches WebGPU or LLM performance-sensitive code"
+    },
+    {
+      "repository": "onnxruntime-genai",
+      "number": 3018,
+      "title": "qwen3.8-27b AMD optimizations (#3018)",
+      "commit": "9b4dcb319c781d3abe3a2029f4b305cdc9b2f756",
+      "committedAt": "2026-12-18T17:55:36Z",
+      "url": "https://github.com/microsoft/onnxruntime-genai/pull/3018",
+      "relevance": "high",
+      "reason": "Touches WebGPU or LLM performance-sensitive code"
+    },
+    {
+      "repository": "onnxruntime-genai",
+      "number": 3021,
+      "title": "Share initializers between the multimodal embedding and decoder sessions (#3021)",
+      "commit": "15b2939edc7adf82e13bd6dc42f6130ec9cb15dd",
+      "committedAt": "2026-12-10T16:14:24-08:00",
+      "url": "https://github.com/microsoft/onnxruntime-genai/pull/3021",
+      "relevance": "high",
+      "reason": "Touches WebGPU or LLM performance-sensitive code"
+    },
+    {
+      "repository": "onnxruntime-genai",
+      "number": 3025,
+      "title": "[Qwen4] Fuse DSA QK-norm/RoPE/output_gate and default-ON 64 KiB-aligned external .data consolidation (#3025)",
+      "commit": "1c68356e6f92b0bd05cfd85da7db4bfa2a21e5b7",
+      "committedAt": "2026-12-14T16:03:00-08:00",
+      "url": "https://github.com/microsoft/onnxruntime-genai/pull/3025",
+      "relevance": "high",
+      "reason": "Touches WebGPU or LLM performance-sensitive code"
+    },
+    {
+      "repository": "onnxruntime-genai",
+      "number": 3028,
+      "title": "Add hybrid WebGPU encoder + CPU decoder support for Marian (#3028)",
+      "commit": "937d825f31be7364b1cd74cfced3fa709c2650f3",
+      "committedAt": "2026-12-11T21:45:07-08:00",
+      "url": "https://github.com/microsoft/onnxruntime-genai/pull/3028",
+      "relevance": "high",
+      "reason": "Touches WebGPU or LLM performance-sensitive code"
+    },
+    {
+      "repository": "onnxruntime-genai",
+      "number": 3029,
+      "title": "test: cover CUDA graph capture on LFM3-VL and fix its KV cache docs (#3029)",
+      "commit": "25dd5efd3762a4505e69e967e5afb52f4c49bbff",
+      "committedAt": "2026-12-14T17:14:24-08:00",
+      "url": "https://github.com/microsoft/onnxruntime-genai/pull/3029",
+      "relevance": "high",
+      "reason": "Touches WebGPU or LLM performance-sensitive code"
+    },
+    {
+      "repository": "onnxruntime-genai",
+      "number": 3036,
+      "title": "[Qwen4] Support packed/side-plane KV cache tensors (#3036)",
+      "commit": "9dfa03cf0f6213913d51c6755204dcf666c99e64",
+      "committedAt": "2026-12-14T16:03:01-08:00",
+      "url": "https://github.com/microsoft/onnxruntime-genai/pull/3036",
+      "relevance": "high",
+      "reason": "Touches WebGPU or LLM performance-sensitive code"
+    },
+    {
+      "repository": "onnxruntime-genai",
+      "number": 3051,
+      "title": "[Qwen4] Balance exported STRP expert profile across layers and add consumer-gpu-24gb profile (#3051)",
+      "commit": "78ec3005b83b70fffb8df0f66602d8662f45c2ca",
+      "committedAt": "2026-12-14T16:03:01-08:00",
+      "url": "https://github.com/microsoft/onnxruntime-genai/pull/3051",
+      "relevance": "high",
+      "reason": "Touches WebGPU or LLM performance-sensitive code"
+    },
+    {
+      "repository": "onnxruntime-genai",
+      "number": 3056,
+      "title": "feat: promote LFM2/LFM3 conv projections in mixed_layers (#3056)",
+      "commit": "0304c0b0e2d829074136f5706c1c0dc30892066a",
+      "committedAt": "2026-12-14T17:13:34-08:00",
+      "url": "https://github.com/microsoft/onnxruntime-genai/pull/3056",
+      "relevance": "high",
+      "reason": "Touches WebGPU or LLM performance-sensitive code"
+    },
+    {
+      "repository": "onnxruntime-genai",
+      "number": 3057,
+      "title": "[Qwen4] Auto-pin Windows PLE, GPU prefill EmbedRows, W8A8 prefill default, and zero-memcpy adaptive DFlash2 verify rows (#3057)",
+      "commit": "5544dd717670db879e9fa913379970b3e56070a2",
+      "committedAt": "2026-12-14T16:03:02-08:00",
+      "url": "https://github.com/microsoft/onnxruntime-genai/pull/3057",
+      "relevance": "high",
+      "reason": "Touches WebGPU or LLM performance-sensitive code"
+    },
+    {
+      "repository": "onnxruntime-genai",
+      "number": 3062,
+      "title": "[GenAI] Address review feedback across the Qwen4 and Inkling stack (#3062)",
+      "commit": "9fd51030365553ba0a460bbbf1f5b6735effb834",
+      "committedAt": "2026-12-19T09:08:46Z",
+      "url": "https://github.com/microsoft/onnxruntime-genai/pull/3062",
+      "relevance": "high",
+      "reason": "Touches WebGPU or LLM performance-sensitive code"
+    },
+    {
+      "repository": "onnxruntime-genai",
+      "number": 3063,
+      "title": "Engine guidance fast forward (#3063)",
+      "commit": "18195e73e9d447e1d8f62a98af42a440f2497248",
+      "committedAt": "2026-12-16T16:54:56-08:00",
+      "url": "https://github.com/microsoft/onnxruntime-genai/pull/3063",
+      "relevance": "high",
+      "reason": "Touches WebGPU or LLM performance-sensitive code"
+    },
+    {
+      "repository": "onnxruntime-genai",
+      "number": 3064,
+      "title": "[KV Cache] Add SealKV CPTC (k4v4_cptc, k4v2_cptc, k2v2_cptc) support and Qwen4 safety guards (#3064)",
+      "commit": "e8e36b4717952705641b442c9e1b46ad2bc7aa4c",
+      "committedAt": "2026-12-17T17:50:15-08:00",
+      "url": "https://github.com/microsoft/onnxruntime-genai/pull/3064",
+      "relevance": "high",
+      "reason": "Touches WebGPU or LLM performance-sensitive code"
+    },
+    {
+      "repository": "onnxruntime-genai",
+      "number": 3067,
+      "title": "Allow skipping intermediate prefill logits on selected-logits models (#3067)",
+      "commit": "367cd4a4668f47c3c816b99a02ea11f9992b232f",
+      "committedAt": "2026-12-17T22:15:47Z",
+      "url": "https://github.com/microsoft/onnxruntime-genai/pull/3067",
+      "relevance": "high",
+      "reason": "Touches WebGPU or LLM performance-sensitive code"
+    },
+    {
+      "repository": "onnxruntime-genai",
+      "number": 3073,
+      "title": "qwen4_graph: cap max_request_length to rotary_positions - verify_rows (#3073)",
+      "commit": "c6c561a52cd5bc12edf4d536b7fd7ad101c71bb4",
+      "committedAt": "2026-12-17T17:50:07-08:00",
+      "url": "https://github.com/microsoft/onnxruntime-genai/pull/3073",
+      "relevance": "high",
+      "reason": "Touches WebGPU or LLM performance-sensitive code"
+    },
+    {
+      "repository": "onnxruntime-genai",
+      "number": 3075,
+      "title": "Run self-hosted GitHub Actions jobs for fork pull requests (#3075)",
+      "commit": "cca368202f79c9c3b103826fa4d0b4ed70293f73",
+      "committedAt": "2026-12-16T13:35:04-05:00",
+      "url": "https://github.com/microsoft/onnxruntime-genai/pull/3075",
+      "relevance": "high",
+      "reason": "Touches WebGPU or LLM performance-sensitive code"
+    },
+    {
+      "repository": "onnxruntime-genai",
+      "number": 3081,
+      "title": "fix(qwen4): fall back to staged PLE reads when automatic Linux host pinning fails (#3081)",
+      "commit": "8336598fc232ab3c36ecd2059b9c090eefe6c8b8",
+      "committedAt": "2026-12-17T17:49:59-08:00",
+      "url": "https://github.com/microsoft/onnxruntime-genai/pull/3081",
+      "relevance": "high",
+      "reason": "Touches WebGPU or LLM performance-sensitive code"
+    },
+    {
+      "repository": "onnxruntime-genai",
+      "number": 3094,
+      "title": "[Qwen4] Trim DFlash2 verify rows without the commit attribute and default CUDA prefill fast paths (#3094)",
+      "commit": "42486e5fbe610c77dfea12435740c44b29091437",
+      "committedAt": "2026-12-19T09:08:46Z",
+      "url": "https://github.com/microsoft/onnxruntime-genai/pull/3094",
+      "relevance": "high",
+      "reason": "Touches WebGPU or LLM performance-sensitive code"
+    },
+    {
+      "repository": "onnxruntime",
+      "number": 29541,
+      "title": "Fix false-green in Pow_float16_float16 when CUDA/CoreML are unavailable (#29541)",
+      "commit": "97b32cd60d879dd836c3287b28d06ff1cb6ec58c",
+      "committedAt": "2026-12-14T14:06:21-08:00",
+      "url": "https://github.com/microsoft/onnxruntime/pull/29541",
+      "relevance": "medium",
+      "reason": "Touches GenAI, graph optimization, or execution-provider code"
+    },
+    {
+      "repository": "onnxruntime",
+      "number": 29560,
+      "title": "Make element-wise fp16 tests skip explicitly when CUDA/CoreML are unavailable (#29560)",
+      "commit": "2bfd4a0c6c7a7489ad9a102e025cb0e2fe042a36",
+      "committedAt": "2026-12-14T14:05:05-08:00",
+      "url": "https://github.com/microsoft/onnxruntime/pull/29560",
+      "relevance": "medium",
+      "reason": "Touches GenAI, graph optimization, or execution-provider code"
+    },
+    {
+      "repository": "onnxruntime",
+      "number": 29572,
+      "title": "Update OpenVINO NPU dynamic external-initializer expectation (#29572)",
+      "commit": "bd5e08e193a2a2660d09ebe4d4b7f063473a3833",
+      "committedAt": "2026-12-14T16:51:36-08:00",
+      "url": "https://github.com/microsoft/onnxruntime/pull/29572",
+      "relevance": "medium",
+      "reason": "Touches GenAI, graph optimization, or execution-provider code"
+    },
+    {
+      "repository": "onnxruntime",
+      "number": 32266,
+      "title": "Add stable EPContext data callbacks to QNN (#32266)",
+      "commit": "3ebafb8a36a485fb91ee9e3e3f8b3bcd5dd8e9f8",
+      "committedAt": "2026-12-14T18:51:15-08:00",
+      "url": "https://github.com/microsoft/onnxruntime/pull/32266",
+      "relevance": "medium",
+      "reason": "Touches GenAI, graph optimization, or execution-provider code"
+    },
+    {
+      "repository": "onnxruntime",
+      "number": 32267,
+      "title": "Add stable EPContext data callbacks to OpenVINO (#32267)",
+      "commit": "c6246017710048deef8fa411959b293376ff2af5",
+      "committedAt": "2026-12-14T18:51:32-08:00",
+      "url": "https://github.com/microsoft/onnxruntime/pull/32267",
+      "relevance": "medium",
+      "reason": "Touches GenAI, graph optimization, or execution-provider code"
+    },
+    {
+      "repository": "onnxruntime",
+      "number": 34378,
+      "title": "Speed up CPU ReduceLogSumExp with empty axes (#34378)",
+      "commit": "a0ab8cd0af54fe9197530722d365a2f7df8ce307",
+      "committedAt": "2026-12-08T10:43:10-06:00",
+      "url": "https://github.com/microsoft/onnxruntime/pull/34378",
+      "relevance": "medium",
+      "reason": "Touches GenAI, graph optimization, or execution-provider code"
+    },
+    {
+      "repository": "onnxruntime",
+      "number": 34391,
+      "title": "[CUDA/CPU] Add MoE offload AVX2/AVX-512 CPU SIMD, VMM elastic reclaim, multi-GPU session controller, and GatedAdd shared-expert bridge (#34391)",
+      "commit": "f9cbb08d75f45a666a956a2895877358ef2a59d9",
+      "committedAt": "2026-12-10T09:33:54-08:00",
+      "url": "https://github.com/microsoft/onnxruntime/pull/34391",
+      "relevance": "medium",
+      "reason": "Touches GenAI, graph optimization, or execution-provider code"
+    },
+    {
+      "repository": "onnxruntime",
+      "number": 34404,
+      "title": "Allow int4/uint4 in EPContext type constraint (#34404)",
+      "commit": "c93f10cb0c599fe6a01ce1e470223bb862adffa5",
+      "committedAt": "2026-12-10T08:45:57-08:00",
+      "url": "https://github.com/microsoft/onnxruntime/pull/34404",
+      "relevance": "medium",
+      "reason": "Touches GenAI, graph optimization, or execution-provider code"
+    },
+    {
+      "repository": "onnxruntime",
+      "number": 34418,
+      "title": "fix overflow in Tile CPU/CUDA (#34418)",
+      "commit": "b99cd75b29a2873aba1c70be387c348b8d29faca",
+      "committedAt": "2026-12-14T11:03:36-08:00",
+      "url": "https://github.com/microsoft/onnxruntime/pull/34418",
+      "relevance": "medium",
+      "reason": "Touches GenAI, graph optimization, or execution-provider code"
+    },
+    {
+      "repository": "onnxruntime",
+      "number": 34421,
+      "title": "document better trt_timing_cache_path about side effets when running two sessions (#34421)",
+      "commit": "75159163d053a5d69c387a0a53055d281730ae80",
+      "committedAt": "2026-12-17T10:42:29-08:00",
+      "url": "https://github.com/microsoft/onnxruntime/pull/34421",
+      "relevance": "medium",
+      "reason": "Touches GenAI, graph optimization, or execution-provider code"
+    },
+    {
+      "repository": "onnxruntime",
+      "number": 34427,
+      "title": "fix(cpu): validate RoiAlign input ranks and spatial dimensions (#34427)",
+      "commit": "916e3eb81181a06d6dad5c5c30f1f10873ad8540",
+      "committedAt": "2026-12-17T10:42:08-08:00",
+      "url": "https://github.com/microsoft/onnxruntime/pull/34427",
+      "relevance": "medium",
+      "reason": "Touches GenAI, graph optimization, or execution-provider code"
+    },
+    {
+      "repository": "onnxruntime",
+      "number": 34432,
+      "title": "[CPU EP] Register RoiAlign for opset 22 (#34432)",
+      "commit": "1d38ea41cf48eb1f3d9a6be6c49bfd75651d2f4d",
+      "committedAt": "2026-12-17T14:56:59-08:00",
+      "url": "https://github.com/microsoft/onnxruntime/pull/34432",
+      "relevance": "medium",
+      "reason": "Touches GenAI, graph optimization, or execution-provider code"
+    },
+    {
+      "repository": "onnxruntime",
+      "number": 34434,
+      "title": "[OpenVINO EP] Validate initializer dimensions and buffer bounds in QDQ scale pass (#34434)",
+      "commit": "1a08f9204e33299b1a58e01feaeb134e1aa131f8",
+      "committedAt": "2026-12-15T09:52:37-08:00",
+      "url": "https://github.com/microsoft/onnxruntime/pull/34434",
+      "relevance": "medium",
+      "reason": "Touches GenAI, graph optimization, or execution-provider code"
+    },
+    {
+      "repository": "onnxruntime",
+      "number": 34435,
+      "title": "[OpenVINO EP] Validate external weight paths in SharedContext (#34435)",
+      "commit": "d5327dc1af0b266f1a72472fc432fa1087850f38",
+      "committedAt": "2026-12-15T14:35:03-08:00",
+      "url": "https://github.com/microsoft/onnxruntime/pull/34435",
+      "relevance": "medium",
+      "reason": "Touches GenAI, graph optimization, or execution-provider code"
+    },
+    {
+      "repository": "onnxruntime",
+      "number": 34455,
+      "title": " Fix causal convolution fusion rejecting Android tagged in-memory pointers  (#34455)",
+      "commit": "07d73dfdcb2df53715deaa59577e350c63fd080f",
+      "committedAt": "2026-12-09T12:29:27-08:00",
+      "url": "https://github.com/microsoft/onnxruntime/pull/34455",
+      "relevance": "medium",
+      "reason": "Touches GenAI, graph optimization, or execution-provider code"
+    },
+    {
+      "repository": "onnxruntime",
+      "number": 34456,
+      "title": "[MLAS][KleidiAI] Integrate Depthwise 3x3 Conv Kernel (#34456)",
+      "commit": "e9e133e470594984153cf31389f1e790c29a9e4f",
+      "committedAt": "2026-12-11T09:55:48-08:00",
+      "url": "https://github.com/microsoft/onnxruntime/pull/34456",
+      "relevance": "medium",
+      "reason": "Touches GenAI, graph optimization, or execution-provider code"
+    },
+    {
+      "repository": "onnxruntime",
+      "number": 34465,
+      "title": "[CPU] Dispatch float SkipLayerNormalization to SIMD MlasLayerNormF32 (#34465)",
+      "commit": "a8269ef9d311abcf98d4ab14ed20bd838f25ab1e",
+      "committedAt": "2026-12-11T21:45:34-08:00",
+      "url": "https://github.com/microsoft/onnxruntime/pull/34465",
+      "relevance": "medium",
+      "reason": "Touches GenAI, graph optimization, or execution-provider code"
+    },
+    {
+      "repository": "onnxruntime",
+      "number": 34486,
+      "title": "GeluFusion: recognize reversed Mul operand order (pattern 3) (#34486)",
+      "commit": "6451904df85d7a2bffd6e5175cb40a82c2102304",
+      "committedAt": "2026-12-10T14:22:59+01:00",
+      "url": "https://github.com/microsoft/onnxruntime/pull/34486",
+      "relevance": "medium",
+      "reason": "Touches GenAI, graph optimization, or execution-provider code"
+    },
+    {
+      "repository": "onnxruntime",
+      "number": 34541,
+      "title": "Fix GatedAdd test compilation with GCC 11 (#34541)",
+      "commit": "f9969f242e60517139f141ba901c33adb1cbc69b",
+      "committedAt": "2026-12-14T05:57:35-08:00",
+      "url": "https://github.com/microsoft/onnxruntime/pull/34541",
+      "relevance": "medium",
+      "reason": "Touches GenAI, graph optimization, or execution-provider code"
+    },
+    {
+      "repository": "onnxruntime",
+      "number": 34551,
+      "title": "[CUDA][QMoE] Balance homogeneous 4-byte STRP admission and honor active_rows in SpeculativePrefixCommit (#34551)",
+      "commit": "578495c9695ec6ec54a18c35379ec62278f93dc7",
+      "committedAt": "2026-12-15T17:57:02-08:00",
+      "url": "https://github.com/microsoft/onnxruntime/pull/34551",
+      "relevance": "medium",
+      "reason": "Touches GenAI, graph optimization, or execution-provider code"
+    },
+    {
+      "repository": "onnxruntime",
+      "number": 34582,
+      "title": "fix rank validation in ImageScaler (#34582)",
+      "commit": "d508557f0fc19ad4fa4e4ab6730cd1fd3c66897d",
+      "committedAt": "2026-12-15T18:14:50+01:00",
+      "url": "https://github.com/microsoft/onnxruntime/pull/34582",
+      "relevance": "medium",
+      "reason": "Touches GenAI, graph optimization, or execution-provider code"
+    },
+    {
+      "repository": "onnxruntime",
+      "number": 34585,
+      "title": "Check NCHWc Upsample output dimensions for overflow (#34585)",
+      "commit": "5114d160d5bdbadf5eaf70724afa7ed6e0cb862a",
+      "committedAt": "2026-12-15T18:14:30+01:00",
+      "url": "https://github.com/microsoft/onnxruntime/pull/34585",
+      "relevance": "medium",
+      "reason": "Touches GenAI, graph optimization, or execution-provider code"
+    },
+    {
+      "repository": "onnxruntime",
+      "number": 34609,
+      "title": "Fix issue with EnvVarMap in hyper_connection test file (#34609)",
+      "commit": "c342f146b57954fefd571337cbfcd3d9e895d8bb",
+      "committedAt": "2026-12-17T11:50:57-08:00",
+      "url": "https://github.com/microsoft/onnxruntime/pull/34609",
+      "relevance": "medium",
+      "reason": "Touches GenAI, graph optimization, or execution-provider code"
+    },
+    {
+      "repository": "onnxruntime",
+      "number": 34619,
+      "title": "Make CUDA Conv plan-cache capacity configurable (#34619)",
+      "commit": "809f52041e001f549f157489738643880bd44713",
+      "committedAt": "2026-12-18T20:36:10-08:00",
+      "url": "https://github.com/microsoft/onnxruntime/pull/34619",
+      "relevance": "medium",
+      "reason": "Touches GenAI, graph optimization, or execution-provider code"
+    },
+    {
+      "repository": "onnxruntime-genai",
+      "number": 2845,
+      "title": "Validate windowed position bounds (#2845)",
+      "commit": "695139c305332de12a69dbc17a8e7a0215c27cd6",
+      "committedAt": "2026-12-14T16:04:44-08:00",
+      "url": "https://github.com/microsoft/onnxruntime-genai/pull/2845",
+      "relevance": "medium",
+      "reason": "Touches GenAI, graph optimization, or execution-provider code"
+    },
+    {
+      "repository": "onnxruntime-genai",
+      "number": 2870,
+      "title": "Validate model tensor element types (#2870)",
+      "commit": "5c2260933fb908f5c0e6765d1395f1ec7af058c8",
+      "committedAt": "2026-12-14T21:59:46-08:00",
+      "url": "https://github.com/microsoft/onnxruntime-genai/pull/2870",
+      "relevance": "medium",
+      "reason": "Touches GenAI, graph optimization, or execution-provider code"
+    },
+    {
+      "repository": "onnxruntime-genai",
+      "number": 2871,
+      "title": "Limit JSON parser nesting depth (#2871)",
+      "commit": "baf2e58bebf1b0c8f8161514ac8dfdd751bdd322",
+      "committedAt": "2026-12-12T08:00:43-08:00",
+      "url": "https://github.com/microsoft/onnxruntime-genai/pull/2871",
+      "relevance": "medium",
+      "reason": "Touches GenAI, graph optimization, or execution-provider code"
+    },
+    {
+      "repository": "onnxruntime-genai",
+      "number": 2872,
+      "title": "Validate ASR output tensor shapes (#2872)",
+      "commit": "2162c2fdd6201fad96f62705e211dae60731f6ac",
+      "committedAt": "2026-12-15T01:09:32Z",
+      "url": "https://github.com/microsoft/onnxruntime-genai/pull/2872",
+      "relevance": "medium",
+      "reason": "Touches GenAI, graph optimization, or execution-provider code"
+    },
+    {
+      "repository": "onnxruntime-genai",
+      "number": 3020,
+      "title": "Add a llava model type for fixed-resolution vision-language models (#3020)",
+      "commit": "ee5dff9869dfbd2350ec788e280d5df2d9106587",
+      "committedAt": "2026-12-10T16:14:16-08:00",
+      "url": "https://github.com/microsoft/onnxruntime-genai/pull/3020",
+      "relevance": "medium",
+      "reason": "Touches GenAI, graph optimization, or execution-provider code"
+    },
+    {
+      "repository": "onnxruntime-genai",
+      "number": 3022,
+      "title": "Add OgaLoadImagesFromPixels for decoded image input (#3022)",
+      "commit": "13c2f68d48ef6df293a54e16dee0622545dbfdd5",
+      "committedAt": "2026-12-12T22:08:22-08:00",
+      "url": "https://github.com/microsoft/onnxruntime-genai/pull/3022",
+      "relevance": "medium",
+      "reason": "Touches GenAI, graph optimization, or execution-provider code"
+    },
+    {
+      "repository": "onnxruntime-genai",
+      "number": 3027,
+      "title": "Add Marian vocab_shortlist.json runtime reader and fused shortlisted decoder (#3027)",
+      "commit": "aa5b32b7413b1a27f1336e7441c1136b069f2c66",
+      "committedAt": "2026-12-12T02:26:19Z",
+      "url": "https://github.com/microsoft/onnxruntime-genai/pull/3027",
+      "relevance": "medium",
+      "reason": "Touches GenAI, graph optimization, or execution-provider code"
+    },
+    {
+      "repository": "onnxruntime-genai",
+      "number": 3032,
+      "title": "engine_benchmark: extend decode_baseline for controlled long generations (#3032)",
+      "commit": "a0e12d337f970b7dcaf20e9e30ace85cff15c90a",
+      "committedAt": "2026-12-18T08:10:22-08:00",
+      "url": "https://github.com/microsoft/onnxruntime-genai/pull/3032",
+      "relevance": "medium",
+      "reason": "Touches GenAI, graph optimization, or execution-provider code"
+    },
+    {
+      "repository": "onnxruntime-genai",
+      "number": 3038,
+      "title": "Update onnxruntime-extensions for security fixes and codec-free vision builds (#3038)",
+      "commit": "0319901365f5cbb60b1f0497121b7c1a24cd711d",
+      "committedAt": "2026-12-10T15:08:52-08:00",
+      "url": "https://github.com/microsoft/onnxruntime-genai/pull/3038",
+      "relevance": "medium",
+      "reason": "Touches GenAI, graph optimization, or execution-provider code"
+    },
+    {
+      "repository": "onnxruntime-genai",
+      "number": 3040,
+      "title": "Move macOS ARM64 CI to GitHub Actions (#3040)",
+      "commit": "8367065fe6778ea1e77fa075cfaa7315af7989b8",
+      "committedAt": "2026-12-10T19:54:56-08:00",
+      "url": "https://github.com/microsoft/onnxruntime-genai/pull/3040",
+      "relevance": "medium",
+      "reason": "Touches GenAI, graph optimization, or execution-provider code"
+    },
+    {
+      "repository": "onnxruntime-genai",
+      "number": 3049,
+      "title": "Limit macOS ARM64 build parallelism (#3049)",
+      "commit": "ff081c2bca757c266cd2dc81600945cbb676b1bc",
+      "committedAt": "2026-12-11T20:19:48-08:00",
+      "url": "https://github.com/microsoft/onnxruntime-genai/pull/3049",
+      "relevance": "medium",
+      "reason": "Touches GenAI, graph optimization, or execution-provider code"
+    },
+    {
+      "repository": "onnxruntime-genai",
+      "number": 3052,
+      "title": "Validate shared initializer shape/type before upload and guard zero-length copy (#3052)",
+      "commit": "5be46a0776cef12b735088822006c756a8389583",
+      "committedAt": "2026-12-16T13:45:35-08:00",
+      "url": "https://github.com/microsoft/onnxruntime-genai/pull/3052",
+      "relevance": "medium",
+      "reason": "Touches GenAI, graph optimization, or execution-provider code"
+    },
+    {
+      "repository": "onnxruntime-genai",
+      "number": 3059,
+      "title": "Clamp session.moe.offload.cpu_threads to host hardware_concurrency (#3059)",
+      "commit": "be0009a9c27e4a56f46573f858848fad0acf0128",
+      "committedAt": "2026-12-14T16:58:39-08:00",
+      "url": "https://github.com/microsoft/onnxruntime-genai/pull/3059",
+      "relevance": "medium",
+      "reason": "Touches GenAI, graph optimization, or execution-provider code"
+    },
+    {
+      "repository": "onnxruntime-genai",
+      "number": 3061,
+      "title": "Fix Linux CPU nightly: raise tool-calling E2E max_length above prompt length (#3061)",
+      "commit": "9decdf67d72b7415a005a2a9ff1641d83cd1cbbb",
+      "committedAt": "2026-12-14T21:43:51Z",
+      "url": "https://github.com/microsoft/onnxruntime-genai/pull/3061",
+      "relevance": "medium",
+      "reason": "Touches GenAI, graph optimization, or execution-provider code"
+    },
+    {
+      "repository": "onnxruntime-genai",
+      "number": 3066,
+      "title": "Add Apple Arm64 NEON SIMD host argmax for speculative verification (#3066)",
+      "commit": "be02de749b330d45705dc5cc0195646eb0e343b5",
+      "committedAt": "2026-12-17T22:15:47Z",
+      "url": "https://github.com/microsoft/onnxruntime-genai/pull/3066",
+      "relevance": "medium",
+      "reason": "Touches GenAI, graph optimization, or execution-provider code"
+    },
+    {
+      "repository": "onnxruntime-genai",
+      "number": 3068,
+      "title": "Overlap and parallelize Apple Arm64 fixed-state CPU replay (#3068)",
+      "commit": "6105109c243317ce170c73aca6a765a41d0882b5",
+      "committedAt": "2026-12-17T22:15:48Z",
+      "url": "https://github.com/microsoft/onnxruntime-genai/pull/3068",
+      "relevance": "medium",
+      "reason": "Touches GenAI, graph optimization, or execution-provider code"
+    },
+    {
+      "repository": "onnxruntime-genai",
+      "number": 3082,
+      "title": "Vectorize Apple Arm64 GatedDeltaNet CPU replay with NEON and strided workers (#3082)",
+      "commit": "a23315c8a3634425e1c4e64d0c998638e24580af",
+      "committedAt": "2026-12-17T22:15:48Z",
+      "url": "https://github.com/microsoft/onnxruntime-genai/pull/3082",
+      "relevance": "medium",
+      "reason": "Touches GenAI, graph optimization, or execution-provider code"
+    },
+    {
+      "repository": "onnxruntime",
+      "number": 29559,
+      "title": "Extract InferenceSession input/output validation into free functions (#29559)",
+      "commit": "f4c1ce85111246e92c2c938c5fbf286defdae03e",
+      "committedAt": "2026-12-15T06:55:21-08:00",
+      "url": "https://github.com/microsoft/onnxruntime/pull/29559",
+      "relevance": "low",
+      "reason": "Merged between the two benchmarked source revisions"
+    },
+    {
+      "repository": "onnxruntime",
+      "number": 29565,
+      "title": "Add allocation planner test for disabled memory reuse (#29565)",
+      "commit": "efa731e5ce6bb6e25a5ea87111571229ffb0af2c",
+      "committedAt": "2026-12-14T16:50:02-08:00",
+      "url": "https://github.com/microsoft/onnxruntime/pull/29565",
+      "relevance": "low",
+      "reason": "Merged between the two benchmarked source revisions"
+    },
+    {
+      "repository": "onnxruntime",
+      "number": 29567,
+      "title": "Add arena shrinkage run-option diagnostics test (#29567)",
+      "commit": "e3023d834cdc8df444d44c7e335644f1e6d770dd",
+      "committedAt": "2026-12-14T16:47:37-08:00",
+      "url": "https://github.com/microsoft/onnxruntime/pull/29567",
+      "relevance": "low",
+      "reason": "Merged between the two benchmarked source revisions"
+    },
+    {
+      "repository": "onnxruntime",
+      "number": 29568,
+      "title": "Add real DirectML coverage for MemcpyTransformer boundaries (#29568)",
+      "commit": "98e4d5e3b4da3751ad7cb2f0e2f867fbfe9a314a",
+      "committedAt": "2026-12-14T16:45:23-08:00",
+      "url": "https://github.com/microsoft/onnxruntime/pull/29568",
+      "relevance": "low",
+      "reason": "Merged between the two benchmarked source revisions"
+    },
+    {
+      "repository": "onnxruntime",
+      "number": 29570,
+      "title": "Add dynamic-shape memory-pattern eligibility test (#29570)",
+      "commit": "a3d1a4241a6bb69a729550e52c3a68c31e8d2ebf",
+      "committedAt": "2026-12-14T16:40:27-08:00",
+      "url": "https://github.com/microsoft/onnxruntime/pull/29570",
+      "relevance": "low",
+      "reason": "Merged between the two benchmarked source revisions"
+    },
+    {
+      "repository": "onnxruntime",
+      "number": 29643,
+      "title": "Make matrix layout invariants compile-time (#29643)",
+      "commit": "daf704a9df72e31819a743b7b040dd7e88dfcd63",
+      "committedAt": "2026-12-14T14:02:32-08:00",
+      "url": "https://github.com/microsoft/onnxruntime/pull/29643",
+      "relevance": "low",
+      "reason": "Merged between the two benchmarked source revisions"
+    },
+    {
+      "repository": "onnxruntime",
+      "number": 33205,
+      "title": "Make CPUinfo DLL-unload ownership checks deterministic (#33205)",
+      "commit": "b812d049c7b6b34832b0c3b7e4dafa87162bce08",
+      "committedAt": "2026-12-14T16:54:32-08:00",
+      "url": "https://github.com/microsoft/onnxruntime/pull/33205",
+      "relevance": "low",
+      "reason": "Merged between the two benchmarked source revisions"
+    },
+    {
+      "repository": "onnxruntime",
+      "number": 33217,
+      "title": "Test Java encrypted compiled-model inference (#33217)",
+      "commit": "7e04ee1a3127019fcec2641041e5e2d9c334377f",
+      "committedAt": "2026-12-15T06:48:45-08:00",
+      "url": "https://github.com/microsoft/onnxruntime/pull/33217",
+      "relevance": "low",
+      "reason": "Merged between the two benchmarked source revisions"
+    },
+    {
+      "repository": "onnxruntime",
+      "number": 33218,
+      "title": "Test Python encrypted compiled-model inference (#33218)",
+      "commit": "1390ad483d9cb166476f16f2fc0df25fd2ad2f21",
+      "committedAt": "2026-12-15T06:54:15-08:00",
+      "url": "https://github.com/microsoft/onnxruntime/pull/33218",
+      "relevance": "low",
+      "reason": "Merged between the two benchmarked source revisions"
+    },
+    {
+      "repository": "onnxruntime",
+      "number": 33219,
+      "title": "Test Node.js encrypted compiled-model inference (#33219)",
+      "commit": "dd3db29889b12c4330f9575fd554fc0bb520a3d2",
+      "committedAt": "2026-12-16T19:30:51-08:00",
+      "url": "https://github.com/microsoft/onnxruntime/pull/33219",
+      "relevance": "low",
+      "reason": "Merged between the two benchmarked source revisions"
+    },
+    {
+      "repository": "onnxruntime",
+      "number": 33221,
+      "title": "Test C# encrypted compiled-model inference (#33221)",
+      "commit": "434c03d6d7999f82d299e79e0b32e733e04e3eeb",
+      "committedAt": "2026-12-15T06:49:15-08:00",
+      "url": "https://github.com/microsoft/onnxruntime/pull/33221",
+      "relevance": "low",
+      "reason": "Merged between the two benchmarked source revisions"
+    },
+    {
+      "repository": "onnxruntime",
+      "number": 33222,
+      "title": "[React Native] Add opt-in encrypted compiled EPContext device workflow (#33222)",
+      "commit": "2e7a3e874d6cd6f910bd9de70c07cd91c036077b",
+      "committedAt": "2026-12-15T06:53:56-08:00",
+      "url": "https://github.com/microsoft/onnxruntime/pull/33222",
+      "relevance": "low",
+      "reason": "Merged between the two benchmarked source revisions"
+    },
+    {
+      "repository": "onnxruntime",
+      "number": 33223,
+      "title": "[Objective-C] Add encrypted compiled EPContext inference coverage (#33223)",
+      "commit": "86aceb7ed5508de221af2c04115a83baa109f96d",
+      "committedAt": "2026-12-16T19:29:58-08:00",
+      "url": "https://github.com/microsoft/onnxruntime/pull/33223",
+      "relevance": "low",
+      "reason": "Merged between the two benchmarked source revisions"
+    },
+    {
+      "repository": "onnxruntime",
+      "number": 34413,
+      "title": "reject sparse tensor with subtype values in SparseTensorProtoToDenseTensorProto (#34413)",
+      "commit": "0dbac97200eac1ee9a1403fa30a2b9e5366de78f",
+      "committedAt": "2026-12-15T18:15:45+01:00",
+      "url": "https://github.com/microsoft/onnxruntime/pull/34413",
+      "relevance": "low",
+      "reason": "Merged between the two benchmarked source revisions"
+    },
+    {
+      "repository": "onnxruntime",
+      "number": 34461,
+      "title": "Make test data staging a shared test target dependency (#34461)",
+      "commit": "493af5a9d1d23f10a76ee7dac863b95925eec17d",
+      "committedAt": "2026-12-09T23:09:04Z",
+      "url": "https://github.com/microsoft/onnxruntime/pull/34461",
+      "relevance": "low",
+      "reason": "Merged between the two benchmarked source revisions"
+    },
+    {
+      "repository": "onnxruntime",
+      "number": 34482,
+      "title": "Bump protobufjs from 7.6.3 to 7.6.6 in /js/web (#34482)",
+      "commit": "2d4d5f771cdb5d8259cfb006de9ba9037e59b83b",
+      "committedAt": "2026-12-10T11:35:03+01:00",
+      "url": "https://github.com/microsoft/onnxruntime/pull/34482",
+      "relevance": "low",
+      "reason": "Merged between the two benchmarked source revisions"
+    },
+    {
+      "repository": "onnxruntime",
+      "number": 34506,
+      "title": "[MLAS] Fix Windows arm64 LTCG C4702 and make MLAS_CONV_ALGORITHM platform-independent (#34506)",
+      "commit": "dfb4e63255525ac8831b77e66615aeff58530029",
+      "committedAt": "2026-12-14T16:45:18-08:00",
+      "url": "https://github.com/microsoft/onnxruntime/pull/34506",
+      "relevance": "low",
+      "reason": "Merged between the two benchmarked source revisions"
+    },
+    {
+      "repository": "onnxruntime",
+      "number": 34594,
+      "title": "removed redundant ep load by reusing the probed DLL handle (#34594)",
+      "commit": "d5c51f2430c8d923fdccfcc0f2d19abc48cc9b88",
+      "committedAt": "2026-12-14T17:28:27-08:00",
+      "url": "https://github.com/microsoft/onnxruntime/pull/34594",
+      "relevance": "low",
+      "reason": "Merged between the two benchmarked source revisions"
+    },
+    {
+      "repository": "onnxruntime",
+      "number": 34637,
+      "title": "Fix GCC 15 CPU build for chrono logging (#34637)",
+      "commit": "0f996a1581e8502e602f1126fcd3e22b26c03f84",
+      "committedAt": "2026-12-16T21:39:31+01:00",
+      "url": "https://github.com/microsoft/onnxruntime/pull/34637",
+      "relevance": "low",
+      "reason": "Merged between the two benchmarked source revisions"
+    },
+    {
+      "repository": "onnxruntime",
+      "number": 34651,
+      "title": "Cache validated external-data paths during D3D12 load candidate registration (#34651)",
+      "commit": "034f51a68ad5d740e93f96c186a615e3b36f6d81",
+      "committedAt": "2026-12-17T11:11:37Z",
+      "url": "https://github.com/microsoft/onnxruntime/pull/34651",
+      "relevance": "low",
+      "reason": "Merged between the two benchmarked source revisions"
+    },
+    {
+      "repository": "onnxruntime",
+      "number": 34666,
+      "title": "Isolate generated ORT Triton Python source cache (#34666)",
+      "commit": "9c5bd82ac75de398d93b988e35df664483277bb5",
+      "committedAt": "2026-12-18T20:16:09-08:00",
+      "url": "https://github.com/microsoft/onnxruntime/pull/34666",
+      "relevance": "low",
+      "reason": "Merged between the two benchmarked source revisions"
+    },
+    {
+      "repository": "onnxruntime",
+      "number": 34667,
+      "title": "Check CPU allocator padding size before allocation (#34667)",
+      "commit": "5923d42061771bdec46cb7e6f9ac7c695cc22f0e",
+      "committedAt": "2026-12-18T20:15:08-08:00",
+      "url": "https://github.com/microsoft/onnxruntime/pull/34667",
+      "relevance": "low",
+      "reason": "Merged between the two benchmarked source revisions"
+    }
+  ],
+  "sourcePatches": [
+    {
+      "file": "ort-amd150e-head512-recovery.patch",
+      "sha256": "6fd3b2be7626b356d0755ac13b3b5c9fe0c85423e840852b2d74e4f831c8bb61",
+      "repository": "onnxruntime",
+      "validatedByTasks": [
+        "1153",
+        "1154",
+        "1155",
+        "1156"
+      ],
+      "before": {
+        "onnxruntime/contrib_ops/webgpu/bert/flash_attention.cc": "cd2562343f8f2970a452eb0fc94e093568eeb009c8c84183f5b109e513d5abba",
+        "onnxruntime/contrib_ops/webgpu/bert/flash_attention.h": "0df9ea38408c06990f6d8b64f91eb25637c1448edb9d12a0b39ba474eb42fac3",
+        "onnxruntime/contrib_ops/webgpu/bert/flash_attention_decode_qkv.wgsl.template": "4dd44e515496f4c7da80776d7e8d2f41f7b5f7203e1fd039e8c2561c61b58e3d"
+      },
+      "after": {
+        "onnxruntime/contrib_ops/webgpu/bert/flash_attention.cc": "79a46367e3cef4be07a29d94741d7514c828af8bfded2390a8190713ebe5accf",
+        "onnxruntime/contrib_ops/webgpu/bert/flash_attention.h": "898a44d15a8561dadb6fa9a687e42d8d94971159da4e71bf4b2294e83b798037",
+        "onnxruntime/contrib_ops/webgpu/bert/flash_attention_decode_qkv.wgsl.template": "15431a755f9f449d186b993f6a18419392d1e262c9dd9e4483f30c6c609c3549"
+      }
+    },
+    {
+      "file": "ort-convtranspose-integer-coordinates.patch",
+      "sha256": "c59cd75c8d6c3bf6785027c8f3349936f09f46748d918dc192cddee86bf99ef7",
+      "repository": "onnxruntime",
+      "validatedByTasks": [
+        "1340",
+        "1343"
+      ],
+      "before": {
+        "onnxruntime/core/providers/webgpu/nn/conv_backprop.cc": "cc191d857e83fcfd8fb7f4283264bb585a546c11e66645d3f80b936fbc01d8d1"
+      },
+      "after": {
+        "onnxruntime/core/providers/webgpu/nn/conv_backprop.cc": "1988b32b158c8a77d393760185ae5876e7cfdba601d756ecbcf8471d7b1907f7"
+      }
+    },
+    {
+      "file": "ort-qualcomm-fp16-matmul-shuffle.patch",
+      "sha256": "47f607bce639f238ca14014344367d8ccfb66aa8c59263c58c219be7c9ffb30d",
+      "repository": "onnxruntime",
+      "validatedByTasks": [
+        "1648"
+      ],
+      "before": {
+        "onnxruntime/contrib_ops/webgpu/quantization/matmul_nbits.cc": "a2508bb44ce5e595434c171a8e4de42fbbd34c421fa8a5eb2e6bd5e85298b72c",
+        "onnxruntime/contrib_ops/webgpu/quantization/matmul_nbits.h": "0d20c26ac958718ca3265b869eb5b9e5a075c5a014c1016d967fa5c9a85d5a28",
+        "onnxruntime/contrib_ops/webgpu/quantization/matmul_nbits_wide_tile.wgsl.template": "075fd30fb36edba99ca8c438cadbc3b6116ca97f81156cb242b7dbf6d271024a"
+      },
+      "after": {
+        "onnxruntime/contrib_ops/webgpu/quantization/matmul_nbits.cc": "73a9865e098871c58bd7854291a6b49c48710c400861408352f7423d3c6a113b",
+        "onnxruntime/contrib_ops/webgpu/quantization/matmul_nbits.h": "ad03b37d7bb6a01b9d875bc769225945eb8ecb0dfef8f747ee57e078b1401f65",
+        "onnxruntime/contrib_ops/webgpu/quantization/matmul_nbits_wide_tile.wgsl.template": "6b74d829be06ef2786bf58757018682faff2031a61b32cf9f76b6772f879935d"
+      }
+    },
+    {
+      "file": "ort-fp8-reciprocal-rounding.patch",
+      "sha256": "52e75f7ae2c71f2f3ebf39d21ddbe0f97834193a836f58c63dae34a1902aa2bb",
+      "repository": "onnxruntime",
+      "validatedByTasks": [
+        "1648"
+      ],
+      "before": {
+        "onnxruntime/contrib_ops/webgpu/quantization/matmul_block_quantized_fp8_activation.wgsl.template": "0c822c977f5ade18e1870f31e97f773a26590b977dd3b7799efc0f12dcf77ccc"
+      },
+      "after": {
+        "onnxruntime/contrib_ops/webgpu/quantization/matmul_block_quantized_fp8_activation.wgsl.template": "09f6f75046d4c2a1d0b36c8b6460fa9e42027c09d8480459aedc142814a4394e"
+      }
+    }
+  ]
+}
