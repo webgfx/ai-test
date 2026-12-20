@@ -1,0 +1,131 @@
+{
+  "runtime": "ort",
+  "version": "20261221-004453",
+  "builtFromSource": true,
+  "workflow": "ort-webgpu-perf",
+  "recordedAt": "2026-12-20T17:13:56.647Z",
+  "builtAt": "2026-12-21T00:51:34.602352+08:00",
+  "repositories": {
+    "onnxruntime": {
+      "commit": "09a12c73848b969f551ce741c1f718cb3f2a424b",
+      "commitDate": "2026-12-20T16:42:49Z",
+      "title": "webgpu: Optimize QLoRA prefill projections (#34692)",
+      "url": "https://github.com/microsoft/onnxruntime/commit/09a12c73848b969f551ce741c1f718cb3f2a424b"
+    },
+    "onnxruntime-genai": {
+      "commit": "42486e5fbe610c77dfea12435740c44b29091437",
+      "commitDate": "2026-12-19T09:08:46Z",
+      "title": "[Qwen4] Trim DFlash2 verify rows without the commit attribute and default CUDA prefill fast paths (#3094)",
+      "url": "https://github.com/microsoft/onnxruntime-genai/commit/42486e5fbe610c77dfea12435740c44b29091437"
+    }
+  },
+  "webgpuBackends": [
+    "d3d12",
+    "vulkan"
+  ],
+  "webgpuCmakeDefines": [
+    "onnxruntime_ENABLE_DAWN_BACKEND_VULKAN=ON",
+    "onnxruntime_ENABLE_DAWN_BACKEND_D3D12=ON",
+    "DAWN_USE_AGILITY_SDK=OFF",
+    "DAWN_FORCE_SYSTEM_COMPONENT_LOAD=ON"
+  ],
+  "previousBuild": {
+    "version": "20261220-225154",
+    "repositories": {
+      "onnxruntime": {
+        "commit": "175530440e9a0dd52424419c09aa697a7a25e278",
+        "commitDate": "2026-12-20T20:15:07+08:00",
+        "title": "[WebGPU] Add a MatMulNBits program for two to eight rows (#34719)",
+        "url": "https://github.com/microsoft/onnxruntime/commit/175530440e9a0dd52424419c09aa697a7a25e278"
+      },
+      "onnxruntime-genai": {
+        "commit": "42486e5fbe610c77dfea12435740c44b29091437",
+        "commitDate": "2026-12-19T09:08:46Z",
+        "title": "[Qwen4] Trim DFlash2 verify rows without the commit attribute and default CUDA prefill fast paths (#3094)",
+        "url": "https://github.com/microsoft/onnxruntime-genai/commit/42486e5fbe610c77dfea12435740c44b29091437"
+      }
+    }
+  },
+  "pullRequests": [
+    {
+      "repository": "onnxruntime",
+      "number": 34692,
+      "title": "webgpu: Optimize QLoRA prefill projections (#34692)",
+      "commit": "09a12c73848b969f551ce741c1f718cb3f2a424b",
+      "committedAt": "2026-12-20T16:42:49Z",
+      "url": "https://github.com/microsoft/onnxruntime/pull/34692",
+      "relevance": "high",
+      "reason": "Touches WebGPU or LLM performance-sensitive code"
+    }
+  ],
+  "sourcePatches": [
+    {
+      "file": "ort-amd150e-head512-recovery.patch",
+      "sha256": "6fd3b2be7626b356d0755ac13b3b5c9fe0c85423e840852b2d74e4f831c8bb61",
+      "repository": "onnxruntime",
+      "validatedByTasks": [
+        "1153",
+        "1154",
+        "1155",
+        "1156"
+      ],
+      "before": {
+        "onnxruntime/contrib_ops/webgpu/bert/flash_attention.cc": "cd2562343f8f2970a452eb0fc94e093568eeb009c8c84183f5b109e513d5abba",
+        "onnxruntime/contrib_ops/webgpu/bert/flash_attention.h": "0df9ea38408c06990f6d8b64f91eb25637c1448edb9d12a0b39ba474eb42fac3",
+        "onnxruntime/contrib_ops/webgpu/bert/flash_attention_decode_qkv.wgsl.template": "4dd44e515496f4c7da80776d7e8d2f41f7b5f7203e1fd039e8c2561c61b58e3d"
+      },
+      "after": {
+        "onnxruntime/contrib_ops/webgpu/bert/flash_attention.cc": "79a46367e3cef4be07a29d94741d7514c828af8bfded2390a8190713ebe5accf",
+        "onnxruntime/contrib_ops/webgpu/bert/flash_attention.h": "898a44d15a8561dadb6fa9a687e42d8d94971159da4e71bf4b2294e83b798037",
+        "onnxruntime/contrib_ops/webgpu/bert/flash_attention_decode_qkv.wgsl.template": "15431a755f9f449d186b993f6a18419392d1e262c9dd9e4483f30c6c609c3549"
+      }
+    },
+    {
+      "file": "ort-convtranspose-integer-coordinates.patch",
+      "sha256": "c59cd75c8d6c3bf6785027c8f3349936f09f46748d918dc192cddee86bf99ef7",
+      "repository": "onnxruntime",
+      "validatedByTasks": [
+        "1340",
+        "1343"
+      ],
+      "before": {
+        "onnxruntime/core/providers/webgpu/nn/conv_backprop.cc": "cc191d857e83fcfd8fb7f4283264bb585a546c11e66645d3f80b936fbc01d8d1"
+      },
+      "after": {
+        "onnxruntime/core/providers/webgpu/nn/conv_backprop.cc": "1988b32b158c8a77d393760185ae5876e7cfdba601d756ecbcf8471d7b1907f7"
+      }
+    },
+    {
+      "file": "ort-qualcomm-fp16-matmul-shuffle.patch",
+      "sha256": "47f607bce639f238ca14014344367d8ccfb66aa8c59263c58c219be7c9ffb30d",
+      "repository": "onnxruntime",
+      "validatedByTasks": [
+        "1648"
+      ],
+      "before": {
+        "onnxruntime/contrib_ops/webgpu/quantization/matmul_nbits.cc": "f5f98056221a19dca9457694a360c2b04f069f4b4807ca5955574c228a740e7b",
+        "onnxruntime/contrib_ops/webgpu/quantization/matmul_nbits.h": "0d20c26ac958718ca3265b869eb5b9e5a075c5a014c1016d967fa5c9a85d5a28",
+        "onnxruntime/contrib_ops/webgpu/quantization/matmul_nbits_wide_tile.wgsl.template": "075fd30fb36edba99ca8c438cadbc3b6116ca97f81156cb242b7dbf6d271024a"
+      },
+      "after": {
+        "onnxruntime/contrib_ops/webgpu/quantization/matmul_nbits.cc": "747e2dea5998b6cd0064ef4098efa250ed7f1e5e21a4e6a300559aaac25e98ba",
+        "onnxruntime/contrib_ops/webgpu/quantization/matmul_nbits.h": "ad03b37d7bb6a01b9d875bc769225945eb8ecb0dfef8f747ee57e078b1401f65",
+        "onnxruntime/contrib_ops/webgpu/quantization/matmul_nbits_wide_tile.wgsl.template": "6b74d829be06ef2786bf58757018682faff2031a61b32cf9f76b6772f879935d"
+      }
+    },
+    {
+      "file": "ort-fp8-reciprocal-rounding.patch",
+      "sha256": "52e75f7ae2c71f2f3ebf39d21ddbe0f97834193a836f58c63dae34a1902aa2bb",
+      "repository": "onnxruntime",
+      "validatedByTasks": [
+        "1648"
+      ],
+      "before": {
+        "onnxruntime/contrib_ops/webgpu/quantization/matmul_block_quantized_fp8_activation.wgsl.template": "0c822c977f5ade18e1870f31e97f773a26590b977dd3b7799efc0f12dcf77ccc"
+      },
+      "after": {
+        "onnxruntime/contrib_ops/webgpu/quantization/matmul_block_quantized_fp8_activation.wgsl.template": "09f6f75046d4c2a1d0b36c8b6460fa9e42027c09d8480459aedc142814a4394e"
+      }
+    }
+  ]
+}
