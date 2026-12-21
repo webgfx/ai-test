@@ -1,0 +1,267 @@
+{
+  "device": "webgfx-32",
+  "runtime": "ort",
+  "version": "20261222-000536",
+  "gpus": {
+    "B080": {
+      "backend": "webgpu",
+      "models": {
+        "aion": {
+          "128": {
+            "ttftMs": 77.56,
+            "plTs": 1650.27,
+            "tgTs": 55.66,
+            "e2eMs": 2359.95,
+            "peakMemoryBytes": null,
+            "testedAt": "2026-12-21T17:04:33.424Z"
+          },
+          "512": {
+            "ttftMs": 274.2,
+            "plTs": 1867.25,
+            "tgTs": 53.99,
+            "e2eMs": 2627.15,
+            "peakMemoryBytes": null,
+            "testedAt": "2026-12-21T17:04:33.424Z"
+          },
+          "1024": {
+            "ttftMs": 518.05,
+            "plTs": 1976.63,
+            "tgTs": 52.83,
+            "e2eMs": 2922.4,
+            "peakMemoryBytes": null,
+            "testedAt": "2026-12-21T17:04:33.424Z"
+          }
+        },
+        "Qwen3.5-2B": {
+          "128": {
+            "ttftMs": 68.99,
+            "plTs": 1855.33,
+            "tgTs": 35.61,
+            "e2eMs": 3635.46,
+            "peakMemoryBytes": null,
+            "testedAt": "2026-12-21T17:04:33.424Z"
+          },
+          "512": {
+            "ttftMs": 237.78,
+            "plTs": 2153.21,
+            "tgTs": 36.26,
+            "e2eMs": 3740.7,
+            "peakMemoryBytes": null,
+            "testedAt": "2026-12-21T17:04:33.424Z"
+          },
+          "1024": {
+            "ttftMs": 481.34,
+            "plTs": 2127.4,
+            "tgTs": 36.72,
+            "e2eMs": 3940.16,
+            "peakMemoryBytes": null,
+            "testedAt": "2026-12-21T17:04:33.424Z"
+          }
+        },
+        "Qwen3.5-4B": {
+          "128": {
+            "ttftMs": 181.63,
+            "plTs": 704.73,
+            "tgTs": 24.3,
+            "e2eMs": 5409.29,
+            "peakMemoryBytes": null,
+            "testedAt": "2026-12-21T17:04:33.424Z"
+          },
+          "512": {
+            "ttftMs": 746.59,
+            "plTs": 685.79,
+            "tgTs": 23.75,
+            "e2eMs": 6094.77,
+            "peakMemoryBytes": null,
+            "testedAt": "2026-12-21T17:04:33.424Z"
+          },
+          "1024": {
+            "ttftMs": 1602.62,
+            "plTs": 638.95,
+            "tgTs": 23.13,
+            "e2eMs": 7094.83,
+            "peakMemoryBytes": null,
+            "testedAt": "2026-12-21T17:04:33.424Z"
+          }
+        },
+        "gemma-4-e2b-it": {
+          "128": {
+            "ttftMs": 102.83,
+            "plTs": 1244.82,
+            "tgTs": 23.59,
+            "e2eMs": 5486.55,
+            "peakMemoryBytes": null,
+            "testedAt": "2026-12-21T17:04:33.424Z"
+          },
+          "512": {
+            "ttftMs": 192.56,
+            "plTs": 2658.97,
+            "tgTs": 24.51,
+            "e2eMs": 5374.22,
+            "peakMemoryBytes": null,
+            "testedAt": "2026-12-21T17:04:33.424Z"
+          },
+          "1024": {
+            "ttftMs": 288.52,
+            "plTs": 3549.14,
+            "tgTs": 23.86,
+            "e2eMs": 5611.24,
+            "peakMemoryBytes": null,
+            "testedAt": "2026-12-21T17:04:33.424Z"
+          }
+        }
+      }
+    }
+  },
+  "variants": {
+    "cfg-da327eb0": {
+      "id": "cfg-da327eb0",
+      "label": "D3D12",
+      "config": {
+        "backend": "webgpu",
+        "generationLength": 128,
+        "repetitions": 5,
+        "maxLength": 8192,
+        "randomTokens": true,
+        "reuseGenerator": true,
+        "graphCapture": false,
+        "constantFolding": "default",
+        "webgpuRobustness": "default",
+        "validationMode": "disabled",
+        "ortTelemetry": "disabled-before-load",
+        "webgpuBackend": "d3d12"
+      },
+      "gpus": {
+        "B080": {
+          "backend": "webgpu",
+          "models": {
+            "aion": {
+              "128": {
+                "ttftMs": 77.56,
+                "plTs": 1650.27,
+                "tgTs": 55.66,
+                "e2eMs": 2359.95,
+                "peakMemoryBytes": null,
+                "testedAt": "2026-12-21T17:04:33.423Z"
+              },
+              "512": {
+                "ttftMs": 274.2,
+                "plTs": 1867.25,
+                "tgTs": 53.99,
+                "e2eMs": 2627.15,
+                "peakMemoryBytes": null,
+                "testedAt": "2026-12-21T17:04:33.423Z"
+              },
+              "1024": {
+                "ttftMs": 518.05,
+                "plTs": 1976.63,
+                "tgTs": 52.83,
+                "e2eMs": 2922.4,
+                "peakMemoryBytes": null,
+                "testedAt": "2026-12-21T17:04:33.423Z"
+              }
+            },
+            "Qwen3.5-2B": {
+              "128": {
+                "ttftMs": 68.99,
+                "plTs": 1855.33,
+                "tgTs": 35.61,
+                "e2eMs": 3635.46,
+                "peakMemoryBytes": null,
+                "testedAt": "2026-12-21T17:04:33.423Z"
+              },
+              "512": {
+                "ttftMs": 237.78,
+                "plTs": 2153.21,
+                "tgTs": 36.26,
+                "e2eMs": 3740.7,
+                "peakMemoryBytes": null,
+                "testedAt": "2026-12-21T17:04:33.423Z"
+              },
+              "1024": {
+                "ttftMs": 481.34,
+                "plTs": 2127.4,
+                "tgTs": 36.72,
+                "e2eMs": 3940.16,
+                "peakMemoryBytes": null,
+                "testedAt": "2026-12-21T17:04:33.423Z"
+              }
+            },
+            "Qwen3.5-4B": {
+              "128": {
+                "ttftMs": 181.63,
+                "plTs": 704.73,
+                "tgTs": 24.3,
+                "e2eMs": 5409.29,
+                "peakMemoryBytes": null,
+                "testedAt": "2026-12-21T17:04:33.423Z"
+              },
+              "512": {
+                "ttftMs": 746.59,
+                "plTs": 685.79,
+                "tgTs": 23.75,
+                "e2eMs": 6094.77,
+                "peakMemoryBytes": null,
+                "testedAt": "2026-12-21T17:04:33.423Z"
+              },
+              "1024": {
+                "ttftMs": 1602.62,
+                "plTs": 638.95,
+                "tgTs": 23.13,
+                "e2eMs": 7094.83,
+                "peakMemoryBytes": null,
+                "testedAt": "2026-12-21T17:04:33.423Z"
+              }
+            },
+            "gemma-4-e2b-it": {
+              "128": {
+                "ttftMs": 102.83,
+                "plTs": 1244.82,
+                "tgTs": 23.59,
+                "e2eMs": 5486.55,
+                "peakMemoryBytes": null,
+                "testedAt": "2026-12-21T17:04:33.423Z"
+              },
+              "512": {
+                "ttftMs": 192.56,
+                "plTs": 2658.97,
+                "tgTs": 24.51,
+                "e2eMs": 5374.22,
+                "peakMemoryBytes": null,
+                "testedAt": "2026-12-21T17:04:33.423Z"
+              },
+              "1024": {
+                "ttftMs": 288.52,
+                "plTs": 3549.14,
+                "tgTs": 23.86,
+                "e2eMs": 5611.24,
+                "peakMemoryBytes": null,
+                "testedAt": "2026-12-21T17:04:33.423Z"
+              }
+            }
+          }
+        }
+      },
+      "updatedAt": "2026-12-21T17:04:33.423Z"
+    }
+  },
+  "defaultVariant": {
+    "id": "default",
+    "label": "D3D12 (daily)",
+    "config": {
+      "backend": "webgpu",
+      "generationLength": 128,
+      "repetitions": 5,
+      "maxLength": 8192,
+      "randomTokens": true,
+      "reuseGenerator": true,
+      "graphCapture": false,
+      "constantFolding": "default",
+      "webgpuRobustness": "default",
+      "validationMode": "disabled",
+      "ortTelemetry": "disabled-before-load",
+      "webgpuBackend": "d3d12"
+    },
+    "updatedAt": "2026-12-21T17:04:33.424Z"
+  }
+}
